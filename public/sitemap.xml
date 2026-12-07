@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
+  <url>
+    <loc>https://maison-zemzami.netlify.app/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/og-share.jpg</image:loc>
+      <image:title>Maison ZEMZAMI — Miels Authentiques du Maroc depuis 1960</image:title>
+      <image:caption>Miel 100 % pur et naturel du Maroc — Maison ZEMZAMI</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_oranger.png</image:loc>
+      <image:title>Miel de Fleur d'Oranger Zemzami — عسل الليمون</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_toutes_fleurs.png</image:loc>
+      <image:title>Miel Toutes Fleurs Zemzami — عسل الأزهار المختلفة</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_thym.png</image:loc>
+      <image:title>Miel de Thym Zemzami — عسل الزعتر</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_eucalyptus.png</image:loc>
+      <image:title>Miel d'Eucalyptus Zemzami — عسل الأوكاليبتوس</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_gingembre.png</image:loc>
+      <image:title>Miel au Gingembre Zemzami — عسل حر بالزنجبيل</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_boite.png</image:loc>
+      <image:title>Miel Toutes Fleurs en boîte Zemzami — عسل الأزهار المختلفة علب</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_petit_abi.png</image:loc>
+      <image:title>Petit Abi Miel Multifleurs Zemzami — بتي أبي</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/products/hd_9_portion_20g.png</image:loc>
+      <image:title>Miel Toutes Fleurs 20 g Barquette Individuelle Zemzami — عسل الأزهار المختلفة 20 غ</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://maison-zemzami.netlify.app/assets/catalog_studio/studio_the_4011.png</image:loc>
+      <image:title>Thé vert 4011 Zemzami — شاي الصين الأخضر 4011</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://maison-zemzami.netlify.app/catalogue.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://maison-zemzami.netlify.app/catalogue/Catalogue_ZEMZAMI_2026.pdf</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+</urlset>

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="fr-MA">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogue ZEMZAMI 2026 — Miels Naturels du Maroc &amp; Thé Vert 4011 · كتالوج الزمزامي</title>
+  <meta
+    name="description"
+    content="Consultez le catalogue officiel Maison ZEMZAMI 2026 : miels purs du Maroc (Fleur d'Oranger, Thym, Eucalyptus, Toutes Fleurs, Gingembre, Petit Abi, barquette 20 g) et Thé vert 4011."
+  />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://maison-zemzami.netlify.app/catalogue.html" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maison-zemzami.netlify.app/catalogue.html" />
+  <meta property="og:title" content="Catalogue Maison ZEMZAMI 2026 — Miels Authentiques du Maroc" />
+  <meta
+    property="og:description"
+    content="Découvrez tous les formats de miel pur Maison ZEMZAMI (125 g à 900 g, boîtes métal, flacon Petit Abi et portion 20 g) ainsi que le Thé vert 4011."
+  />
+  <meta property="og:image" content="https://maison-zemzami.netlify.app/og-share.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fffdf7;
+      --cream-warm: #faf4e6;
+      --burgundy: #6b1d1d;
+      --burgundy-dark: #4a1212;
+      --gold: #f29f05;
+      --amber: #e68a14;
+      --ink: #29221d;
+      --muted: #6e635b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Floating Top Return Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 253, 247, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(107, 29, 29, 0.1);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-link { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; color: var(--burgundy-dark); }
+    .brand-link img { height: 42px; width: auto; }
+    .top-actions { display: flex; align-items: center; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: all 0.2s ease;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--burgundy-dark);
+      border: 1px solid rgba(107, 29, 29, 0.2);
+    }
+    .btn-outline:hover { background: var(--cream-warm); }
+    .btn-primary {
+      background: var(--burgundy);
+      color: #fff;
+      box-shadow: 0 6px 18px rgba(107, 29, 29, 0.24);
+    }
+    .btn-primary:hover { background: var(--burgundy-dark); transform: translateY(-1px); }
+
+    /* Catalogue Cover Hero (faithful to Official ZEMZAMI 2026 PDF Cover) */
+    .cover {
+      position: relative;
+      background: linear-gradient(180deg, #ef9520 0%, #f5a028 64%, #f2981e 100%);
+      padding: 56px 24px 110px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cover-hex {
+      position: absolute;
+      inset: 0;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .cover-wave {
+      position: absolute;
+      bottom: -1px;
+      left: 0;
+      width: 100%;
+      height: 76px;
+      pointer-events: none;
+    }
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .cover-logo {
+      width: 240px;
+      max-width: 65%;
+      height: auto;
+      margin: 0 auto 18px;
+      filter: drop-shadow(0 12px 24px rgba(74, 18, 18, 0.22));
+    }
+    .cover h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      color: var(--burgundy-dark);
+      line-height: 1.1;
+      margin-bottom: 6px;
+    }
+    .cover-ar {
+      font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+      color: var(--burgundy);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .year-badge {
+      display: inline-block;
+      background: var(--burgundy);
+      color: #fffdf7;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      padding: 6px 22px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .cover-sub {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: rgba(74, 18, 18, 0.85);
+      text-transform: uppercase;
+    }
+
+    /* Container */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Story + Crystallization Strip (PDF Page 2) */
+    .story-card {
+      margin: -36px auto 52px;
+      position: relative;
+      z-index: 5;
+      background: #fff;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(217, 119, 6, 0.16);
+      box-shadow: 0 20px 55px rgba(74, 20, 20, 0.08);
+      display: grid;
+      grid-template-columns: 300px 1fr;
+    }
+    .story-left {
+      background: var(--burgundy);
+      color: #fffdf7;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .story-year {
+      font-size: 62px;
+      line-height: 0.9;
+      font-weight: 700;
+      color: #f6b93b;
+    }
+    .story-cryst {
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-top: 18px;
+      font-size: 12.5px;
+      color: rgba(255, 253, 247, 0.88);
+    }
+    .story-cryst strong { display: block; color: #f6b93b; margin-bottom: 4px; font-size: 13.5px; }
+    .story-right {
+      padding: 38px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .story-right h2 { font-size: 30px; color: var(--burgundy-dark); line-height: 1.18; }
+    .story-right p { font-size: 14.5px; color: var(--muted); }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 34px;
+    }
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      color: var(--ink);
+      border: 1px solid rgba(107, 29, 29, 0.16);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--burgundy);
+      color: #fff;
+      border-color: var(--burgundy);
+    }
+
+    /* Product Catalogue Grid (All 8 Official Products from PDF pp. 03-11) */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px;
+      margin-bottom: 64px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 26px;
+      border: 1px solid rgba(107, 29, 29, 0.1);
+      box-shadow: 0 12px 34px rgba(74, 20, 20, 0.05);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 185px 1fr;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 46px rgba(107, 29, 29, 0.11);
+    }
+    .product-visual {
+      background: radial-gradient(circle at 50% 62%, #fff8e7 0%, #f8efe0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 14px;
+      position: relative;
+    }
+    .product-visual img {
+      max-height: 195px;
+      max-width: 148px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 16px rgba(74, 30, 8, 0.2));
+    }
+    .page-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--burgundy);
+      background: rgba(255, 255, 255, 0.9);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .product-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .prod-cat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .prod-title { font-size: 22px; color: var(--burgundy-dark); line-height: 1.15; margin-top: 2px; }
+    .prod-ar { font-size: 14px; font-weight: 600; color: var(--burgundy); margin-top: 2px; }
+    .prod-desc { font-size: 13px; color: var(--muted); margin-top: 6px; }
+    .specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      border-top: 1px solid #f1e8d8;
+      border-bottom: 1px solid #f1e8d8;
+      padding: 10px 0;
+      font-size: 11.5px;
+    }
+    .specs span { display: block; font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #9a8b7e; }
+    .specs strong { color: var(--ink); font-weight: 600; }
+    .formats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .fmt-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--burgundy-dark);
+      background: var(--cream-warm);
+      border: 1px solid rgba(217, 119, 6, 0.22);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .tip {
+      font-size: 12px;
+      color: #5c4e43;
+      background: #fdf9f0;
+      border-left: 3px solid var(--gold);
+      padding: 7px 10px;
+      border-radius: 0 10px 10px 0;
+    }
+
+    /* Footer / Contact (PDF Page 12) */
+    .cat-footer {
+      background: linear-gradient(180deg, #ef9520 0%, #e48414 100%);
+      color: var(--burgundy-dark);
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .contact-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #fffdf7;
+      border-radius: 26px;
+      padding: 36px 32px;
+      box-shadow: 0 22px 50px rgba(74, 18, 18, 0.2);
+    }
+    .contact-card h3 { font-size: 26px; color: var(--burgundy-dark); margin-bottom: 4px; }
+    .contact-rows {
+      margin-top: 22px;
+      text-align: left;
+      display: grid;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .contact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0e6d6;
+    }
+    .contact-row strong { color: var(--burgundy); }
+
+    @media (max-width: 900px) {
+      .story-card { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .product-card { grid-template-columns: 1fr; }
+      .specs { grid-template-columns: 1fr 1fr; }
+    }
+    @media print {
+      .topbar, .filter-bar { display: none; }
+      .product-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="/" class="brand-link">
+        <img src="/assets/zemzami_logo.png" alt="Zemzami" />
+        <span class="serif" style="font-weight:700;font-size:15px;">Catalogue 2026</span>
+      </a>
+      <div class="top-actions">
+        <a href="/" class="btn btn-outline">← Retour au site</a>
+        <button type="button" onclick="window.print()" class="btn btn-primary">Imprimer / PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="cover">
+    <svg class="cover-hex" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <pattern id="cat-hex" width="56" height="97" patternUnits="userSpaceOnUse">
+          <path d="M28 0 L56 16.17 L56 48.5 L28 64.67 L0 48.5 L0 16.17 Z M28 64.67 L56 80.83 L56 97 M0 97 L0 80.83 L28 64.67" fill="none" stroke="#ffffff" stroke-width="2" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="100%" fill="url(#cat-hex)" />
+    </svg>
+    <div class="cover-content">
+      <img src="/assets/zemzami_logo.png" alt="Zemzami Depuis 1960" class="cover-logo" />
+      <h1 class="serif">Catalogue produits</h1>
+      <div class="cover-ar" dir="rtl">كتالوج المنتجات</div>
+      <div class="year-badge">2026</div>
+      <div class="cover-sub">Miel Authentique &bull; Depuis 1960</div>
+    </div>
+    <svg class="cover-wave" viewBox="0 0 1440 80" preserveAspectRatio="none">
+      <path d="M0,45 C180,85 360,5 540,42 C720,78 900,8 1080,45 C1260,82 1350,20 1440,42 L1440,80 L0,80 Z" fill="#fffdf7" />
+    </svg>
+  </section>
+
+  <main class="container">
+    <section class="story-card">
+      <div class="story-left">
+        <div>
+          <div style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#f6b93b;margin-bottom:8px;">Depuis</div>
+          <div class="story-year serif">19<br/>60</div>
+          <div dir="rtl" style="font-size:22px;font-weight:700;margin-top:12px;">الزمزامي</div>
+        </div>
+        <div class="story-cryst">
+          <strong>Votre miel cristallise ?</strong>
+          C'est naturel, et c'est un signe d'authenticité. Pour le retrouver liquide, chauffez le pot au bain-marie, sans dépasser 40 °C.
+          <div dir="rtl" style="margin-top:6px;color:#f6b93b;">تبلور العسل ظاهرة طبيعية</div>
+        </div>
+      </div>
+      <div class="story-right">
+        <span class="eyebrow">Notre Histoire</span>
+        <h2 class="serif">Le goût du miel, transmis depuis plus de soixante ans</h2>
+        <p>Depuis 1960, le nom ZEMZAMI est associé à une idée simple : un bon miel se choisit avec soin, se met en pot avec respect et se partage en famille.</p>
+        <p>Toutes fleurs, fleur d'oranger, thym, eucalyptus ou gingembre : chaque miel de la gamme est retenu pour sa couleur, son parfum et sa texture, puis conditionné sous autorisation sanitaire. Du pot familial au petit flacon d'Abi, il y a un ZEMZAMI pour chaque moment de la journée.</p>
+      </div>
+    </section>
+
+    <div style="text-align:center;margin-bottom:20px;">
+      <span class="eyebrow">La Gamme Complète</span>
+      <h2 class="serif" style="font-size:34px;color:var(--burgundy-dark);margin-top:4px;">Nos produits · <span dir="rtl">منتجاتنا</span></h2>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-btn active" data-filter="all">Toute la gamme (8)</button>
+      <button class="filter-btn" data-filter="verre">Pots en verre</button>
+      <button class="filter-btn" data-filter="specialite">Spécialités & Enfants</button>
+      <button class="filter-btn" data-filter="tradition">Boîtes & Thé 4011</button>
+    </div>
+
+    <div class="grid" id="catalogGrid">
+      <article class="product-card" data-group="verre">
+        <div class="product-visual">
+          <span class="page-tag">p. 04</span>
+          <img src="/assets/products/hd_4_toutes_fleurs.png" alt="Miel Toutes Fleurs" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Pots en Verre</div>
+            <h3 class="prod-title serif">Miel Toutes Fleurs</h3>
+            <div class="prod-ar" dir="rtl">عسل الأزهار المختلفة</div>
+            <p class="prod-desc">Un miel doux et équilibré, issu du butinage de fleurs variées. Le compagnon de tous les jours, du petit-déjeuner au goûter.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Ambrée, dorée</strong></div>
+            <div><span>Saveur</span><strong>Douce & florale</strong></div>
+            <div><span>Idéal pour</span><strong>Tartines, thé</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">125 g</span><span class="fmt-chip">250 g</span><span class="fmt-chip">450 g</span><span class="fmt-chip">900 g</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> Sur une tranche de pain, dans un yaourt, ou pour adoucir le thé à la menthe.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="tradition">
+        <div class="product-visual">
+          <span class="page-tag">p. 05</span>
+          <img src="/assets/products/hd_8_tin.png" alt="Toutes Fleurs en boîte" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Boîtes Métal</div>
+            <h3 class="prod-title serif">Toutes Fleurs en boîte</h3>
+            <div class="prod-ar" dir="rtl">عسل الأزهار المختلفة – علب</div>
+            <p class="prod-desc">Le même miel toutes fleurs, protégé dans une boîte métal robuste : pratique à transporter, à stocker et à offrir.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Ambrée, dorée</strong></div>
+            <div><span>Saveur</span><strong>Douce & florale</strong></div>
+            <div><span>Idéal pour</span><strong>Familles, cuisine</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">225 g</span><span class="fmt-chip">450 g</span><span class="fmt-chip">850 g</span><span class="fmt-chip">PET 250 g</span>
+          </div>
+          <div class="tip"><strong>Bon à savoir :</strong> Refermez bien la boîte après usage et conservez-la à l'abri de la chaleur.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="verre">
+        <div class="product-visual">
+          <span class="page-tag">p. 06</span>
+          <img src="/assets/products/hd_3_oranger.png" alt="Miel de Fleur d'Oranger" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Monofloral</div>
+            <h3 class="prod-title serif">Miel de Fleur d'Oranger</h3>
+            <div class="prod-ar" dir="rtl">عسل الليمون</div>
+            <p class="prod-desc">Clair et délicatement parfumé, le miel de fleur d'oranger offre des notes fraîches d'agrumes. Un classique de la table marocaine.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Claire, dorée</strong></div>
+            <div><span>Saveur</span><strong>Florale, agrumes</strong></div>
+            <div><span>Idéal pour</span><strong>Msemen, baghrir</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">250 g</span><span class="fmt-chip">450 g</span><span class="fmt-chip">900 g</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> Délicieux avec les msemen et les baghrir, ou en filet sur une salade de fruits frais.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="verre">
+        <div class="product-visual">
+          <span class="page-tag">p. 07</span>
+          <img src="/assets/products/hd_5_thym.png" alt="Miel de Thym" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Monofloral</div>
+            <h3 class="prod-title serif">Miel de Thym</h3>
+            <div class="prod-ar" dir="rtl">عسل الزعتر</div>
+            <p class="prod-desc">Un miel de caractère, à la saveur aromatique et persistante. Apprécié pur, à la cuillère, ou dans une boisson chaude.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Ambrée</strong></div>
+            <div><span>Saveur</span><strong>Intense, herbacée</strong></div>
+            <div><span>Idéal pour</span><strong>Cuillère, tisanes</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">250 g</span><span class="fmt-chip">450 g</span><span class="fmt-chip">900 g</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> À savourer pur, ou à fondre dans une boisson tiède plutôt que bouillante.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="verre">
+        <div class="product-visual">
+          <span class="page-tag">p. 08</span>
+          <img src="/assets/products/hd_6_eucalyptus.png" alt="Miel d'Eucalyptus" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Monofloral</div>
+            <h3 class="prod-title serif">Miel d'Eucalyptus</h3>
+            <div class="prod-ar" dir="rtl">عسل الأوكاليبتوس</div>
+            <p class="prod-desc">Ambré et puissant, le miel d'eucalyptus se distingue par ses notes boisées et légèrement mentholées.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Ambrée foncée</strong></div>
+            <div><span>Saveur</span><strong>Boisée, mentholée</strong></div>
+            <div><span>Idéal pour</span><strong>Infusions d'hiver</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">250 g</span><span class="fmt-chip">450 g</span><span class="fmt-chip">900 g</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> Une cuillère dans une infusion chaude au citron, les soirs d'hiver.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="specialite">
+        <div class="product-visual">
+          <span class="page-tag">p. 09</span>
+          <img src="/assets/products/hd_7_gingembre.png" alt="Miel au Gingembre" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nos Miels · Spécialité</div>
+            <h3 class="prod-title serif">Miel au Gingembre</h3>
+            <div class="prod-ar" dir="rtl">عسل حر بالزنجبيل</div>
+            <p class="prod-desc">L'alliance du miel et du gingembre : une douceur relevée d'une pointe épicée et chaleureuse, dans un élégant pot hexagonal.</p>
+          </div>
+          <div class="specs">
+            <div><span>Couleur</span><strong>Dorée</strong></div>
+            <div><span>Saveur</span><strong>Douce & épicée</strong></div>
+            <div><span>Idéal pour</span><strong>Thé, marinades</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">250 g Hexagonal</span><span class="fmt-chip">450 g Hexagonal</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> Dans un thé chaud, un jus de citron, ou pour laquer une volaille en fin de cuisson.</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="specialite">
+        <div class="product-visual">
+          <span class="page-tag">p. 10</span>
+          <img src="/assets/products/hd_2_petit_abi.png" alt="Petit Abi" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Pour les Petits</div>
+            <h3 class="prod-title serif">Petit Abi</h3>
+            <div class="prod-ar" dir="rtl">بتي أبي – عسل الأزهار المختلفة</div>
+            <p class="prod-desc">Le miel multifleurs des petits gourmands, avec Abi l'abeille. Son flacon souple se presse facilement pour doser juste ce qu'il faut.</p>
+          </div>
+          <div class="specs">
+            <div><span>Miel</span><strong>Multifleurs</strong></div>
+            <div><span>Format</span><strong>Flacon 350 g</strong></div>
+            <div><span>Idéal pour</span><strong>Goûter, crêpes</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">Flacon doseur 350 g</span>
+          </div>
+          <div class="tip"><strong>Idée goûter :</strong> Un filet sur une crêpe, une tartine ou un bol de lait chaud. (Dès 1 an)</div>
+        </div>
+      </article>
+
+      <article class="product-card" data-group="tradition">
+        <div class="product-visual">
+          <span class="page-tag">p. 11</span>
+          <img src="/assets/products/hd_1_4011.png" alt="Thé vert 4011" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Aussi chez Zemzami</div>
+            <h3 class="prod-title serif">Thé vert 4011</h3>
+            <div class="prod-ar" dir="rtl">شاي الصين الأخضر 4011</div>
+            <p class="prod-desc">Un thé vert de Chine de qualité « Chaâra » supérieure, sélectionné pour préparer un thé à la menthe généreux et parfumé.</p>
+          </div>
+          <div class="specs">
+            <div><span>Origine</span><strong>Chine</strong></div>
+            <div><span>Qualité</span><strong>Chaâra supérieure</strong></div>
+            <div><span>Idéal pour</span><strong>Thé à la menthe</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">Boîte 200 g</span><span class="fmt-chip">Boîte 500 g</span>
+          </div>
+          <div class="tip"><strong>Préparation :</strong> Rincez le thé à l'eau bouillante, ajoutez la menthe fraîche et laissez infuser 3 à 4 min.</div>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="cat-footer">
+    <div class="contact-card">
+      <h3 class="serif">Commandes et informations</h3>
+      <div dir="rtl" style="color:var(--burgundy);font-weight:700;font-size:15px;">للطلبات والاستفسارات</div>
+      <div class="contact-rows">
+        <div class="contact-row"><strong>Site web</strong><span>www.zemzami.com</span></div>
+        <div class="contact-row"><strong>Maison</strong><span>ZEMZAMI · Miel Authentique depuis 1960</span></div>
+        <div class="contact-row"><strong>Retour</strong><a href="/" style="color:var(--burgundy);font-weight:700;">← Revenir à l'expérience 3D</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.product-card');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        buttons.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.dataset.filter;
+        cards.forEach((card) => {
+          card.style.display = filter === 'all' || card.dataset.group === filter ? 'grid' : 'none';
+        });
+      });
+    });
+  </script>
+</body>
+</html>
