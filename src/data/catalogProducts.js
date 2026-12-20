@@ -19,8 +19,8 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Délicieux avec les msemen et les baghrir, ou en filet sur une salade de fruits frais.',
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_250g.png', relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_450g.png', relH: 0.90 },
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_250g.png?v=2', relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_450g.png?v=2', relH: 0.90 },
       { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_900g.png', relH: 1.00 }
     ],
     defaultFormatIndex: 2,
@@ -105,7 +105,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: "Miel d'Eucalyptus",
     arabic: 'عسل الأوكاليبتوس',
     category: 'Monofloral · Boisé',
-    image: '/assets/catalog_studio/studio_eucalyptus.png',
+    image: '/assets/catalog_studio/studio_eucalyptus.png?v=2',
     description:
       "Ambré et puissant, le miel d'eucalyptus se distingue par ses notes boisées et légèrement mentholées.",
     specs: [
@@ -115,9 +115,9 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Une cuillère dans une infusion chaude au citron, les soirs d'hiver.",
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_250g.png', relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_450g.png', relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_900g.png', relH: 1.00 }
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_250g.png?v=2', relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_450g.png?v=2', relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_900g.png?v=2', relH: 1.00 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -201,7 +201,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel de Thym',
     arabic: 'عسل الزعتر',
     category: 'Monofloral · Caractère',
-    image: '/assets/catalog_studio/studio_thym.png',
+    image: '/assets/catalog_studio/studio_thym.png?v=2',
     description:
       'Un miel de caractère, à la saveur aromatique et persistante. Apprécié pur, à la cuillère, ou dans une boisson chaude.',
     specs: [
@@ -211,9 +211,9 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'À savourer pur, ou à fondre dans une boisson tiède plutôt que bouillante pour garder tous ses arômes.',
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_250g.png', relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_450g.png', relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_900g.png', relH: 1.00 }
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_250g.png?v=2', relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_450g.png?v=2', relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_900g.png?v=2', relH: 1.00 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -260,10 +260,10 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Refermez bien la boîte après usage et conservez-la à l'abri de l'humidité et de la chaleur.",
     formats: [
-      { weight: '225 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_225g.png', relH: 0.68 },
+      { weight: '225 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_225g.png?v=2', relH: 0.68 },
       { weight: '450 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_450g.png', relH: 0.88 },
       { weight: '850 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_850g.png', relH: 1.00 },
-      { weight: '250 g · PET', container: 'Pot PET couvercle rouge', image: '/assets/catalog_formats/boite_250g_pet.png', relH: 0.84 }
+      { weight: '250 g · PET', container: 'Pot PET couvercle rouge', image: '/assets/catalog_formats/boite_250g_pet.png?v=2', relH: 0.84 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -347,7 +347,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel Toutes Fleurs',
     arabic: 'عسل الأزهار المختلفة',
     category: 'Pots en verre · Signature',
-    image: '/assets/catalog_studio/studio_toutes_fleurs.png',
+    image: '/assets/catalog_studio/studio_toutes_fleurs.png?v=2',
     description:
       'Un miel doux et équilibré, issu du butinage de fleurs variées. Le compagnon de tous les jours, du petit-déjeuner au goûter.',
     specs: [
@@ -357,10 +357,10 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Sur une tranche de pain, dans un bol de yaourt, ou pour adoucir naturellement le thé à la menthe.',
     formats: [
-      { weight: '125 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_125g.png', relH: 0.64 },
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_250g.png', relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_450g.png', relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_900g.png', relH: 1.00 }
+      { weight: '125 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_125g.png?v=2', relH: 0.64 },
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_250g.png?v=2', relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_450g.png?v=2', relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_900g.png?v=2', relH: 1.00 }
     ],
     defaultFormatIndex: 3,
     theme: {
