@@ -2,18 +2,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
-  ArrowRight,
   ArrowUpRight,
-  CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Droplets,
-  Leaf,
   Mail,
   MapPin,
-  Phone,
-  ShieldCheck,
-  Sparkles
+  Phone
 } from 'lucide-react';
 import { ZEMZAMI_CATALOG_PRODUCTS } from '../data/catalogProducts';
 
@@ -26,7 +20,7 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
 
   const [formatIdx, setFormatIdx] = useState(product.defaultFormatIndex || 0);
 
-  // Reset selected format & scroll smoothly to top whenever product changes
+  // Reset format & scroll cleanly to top whenever switching product pages
   useEffect(() => {
     setFormatIdx(product.defaultFormatIndex || 0);
     if (window.__lenis && typeof window.__lenis.scrollTo === 'function') {
@@ -36,17 +30,15 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
     }
   }, [product]);
 
-  // Keyboard navigation: Escape goes back, ArrowLeft/ArrowRight flips magazine pages
+  // Keyboard support: Escape returns home, arrows flip magazine pages
   useEffect(() => {
     const onKeyDown = (e) => {
       if (e.key === 'Escape') {
         onBack();
       } else if (e.key === 'ArrowRight') {
-        const next = products[(currentIndex + 1) % products.length];
-        onSelectProduct(next.id);
+        onSelectProduct(products[(currentIndex + 1) % products.length].id);
       } else if (e.key === 'ArrowLeft') {
-        const prev = products[(currentIndex - 1 + products.length) % products.length];
-        onSelectProduct(prev.id);
+        onSelectProduct(products[(currentIndex - 1 + products.length) % products.length].id);
       }
     };
     window.addEventListener('keydown', onKeyDown);
@@ -57,7 +49,6 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
   const prevProduct = products[(currentIndex - 1 + products.length) % products.length];
   const nextProduct = products[(currentIndex + 1) % products.length];
 
-  // Pick 4 companion products to display in the magazine bottom index
   const companionProducts = useMemo(() => {
     const list = [];
     for (let step = 1; step <= 4; step += 1) {
@@ -79,73 +70,60 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
   const issueNumber = String(currentIndex + 1).padStart(2, '0');
   const totalCount = String(products.length).padStart(2, '0');
 
-  const maxHeroPx = 370;
-  const heroImgPx = Math.round(maxHeroPx * (fmt.relH || 1));
-
-  // Decorative steady botanicals for the studio portrait arch
-  const primaryBotanical = product.modalBotanical || product.botanicals?.[0]?.src;
-  const secondaryBotanical =
-    product.botanicals?.find((b) => b.src && b.src !== primaryBotanical)?.src || primaryBotanical;
+  // Relative percentage height inside the unclipped studio stage (NEVER overflows or chops the lid!)
+  const relHeightPct = Math.max(52, Math.min(100, Math.round((fmt.relH || 1) * 100)));
+  const accentBotanical = product.modalBotanical || product.botanicals?.[0]?.src;
 
   return (
-    <div className="min-h-screen bg-[#fffdf7] text-[#29221d] selection:bg-amber-200/70">
-      {/* ================= STICKY EDITORIAL MAGAZINE MASTHEAD ================= */}
+    <article className="min-h-screen bg-[#fffdf7] text-[#29221d] selection:bg-amber-200/70">
+      {/* ================= MINIMALIST MAGAZINE MASTHEAD ================= */}
       <header
         className="sticky top-0 z-40 bg-[#fffdf7]/92 backdrop-blur-md border-b"
-        style={{ borderColor: `${product.theme.ink}18` }}
+        style={{ borderColor: `${product.theme.ink}14` }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 h-16 sm:h-[72px] flex items-center justify-between gap-3">
-          {/* Left: Return Button + Brand Emblem */}
-          <div className="flex items-center gap-3 sm:gap-4 min-w-0">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8 h-14 sm:h-16 grid grid-cols-3 items-center">
+          {/* Left: Clean editorial back link */}
+          <div className="flex items-center justify-start">
             <button
               type="button"
               onClick={() => onBack()}
-              style={{
-                color: product.theme.ink,
-                borderColor: `${product.theme.ink}28`
-              }}
-              className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full border bg-white/90 hover:bg-white text-xs sm:text-[13px] font-semibold transition-colors shadow-2xs cursor-pointer shrink-0"
+              style={{ color: product.theme.ink }}
+              className="inline-flex items-center gap-1.5 text-xs sm:text-[13px] font-semibold tracking-wide hover:opacity-70 transition-opacity cursor-pointer py-1.5 pr-2"
             >
-              <ArrowLeft className="w-3.5 h-3.5" />
+              <ArrowLeft className="w-4 h-4" />
               <span>Retour</span>
             </button>
+          </div>
 
+          {/* Center: Clean Maison ZEMZAMI emblem */}
+          <div className="flex items-center justify-center">
             <button
               type="button"
               onClick={() => onBack()}
-              aria-label="Maison ZEMZAMI Accueil"
-              className="hidden sm:inline-flex items-center cursor-pointer shrink-0"
+              aria-label="Maison ZEMZAMI"
+              className="cursor-pointer"
             >
               <img
                 src="/assets/zemzami_logo.png"
                 alt="Maison ZEMZAMI"
-                className="h-8 w-auto object-contain"
+                className="h-7 sm:h-8 w-auto object-contain"
                 draggable={false}
               />
             </button>
           </div>
 
-          {/* Center: Editorial Folio Masthead */}
-          <div className="hidden md:flex items-center gap-3 text-[11px] font-semibold uppercase tracking-[0.24em] text-stone-500">
-            <span>Maison Zemzami</span>
-            <span className="w-1 h-1 rounded-full bg-amber-500/70" />
-            <span>Édition 2026</span>
-            <span className="w-1 h-1 rounded-full bg-amber-500/70" />
-            <span style={{ color: product.theme.accent }}>{product.page}</span>
-          </div>
-
-          {/* Right: Magazine Page-Turn Controls */}
-          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-            <span className="text-[11px] font-bold tracking-[0.18em] text-stone-400 mr-1 hidden xs:inline">
-              {issueNumber} / {totalCount}
+          {/* Right: Understated folio pagination */}
+          <div className="flex items-center justify-end gap-1 sm:gap-2">
+            <span className="text-[11px] font-semibold tracking-[0.16em] text-stone-400 mr-1">
+              {issueNumber}/{totalCount}
             </span>
             <button
               type="button"
               onClick={() => onSelectProduct(prevProduct.id)}
               aria-label={`Produit précédent : ${prevProduct.name}`}
               title={prevProduct.name}
-              style={{ borderColor: `${product.theme.ink}24`, color: product.theme.ink }}
-              className="w-9 h-9 rounded-full border bg-white/90 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
+              style={{ color: product.theme.ink, borderColor: `${product.theme.ink}22` }}
+              className="w-8 h-8 rounded-full border bg-white/80 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -154,8 +132,8 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
               onClick={() => onSelectProduct(nextProduct.id)}
               aria-label={`Produit suivant : ${nextProduct.name}`}
               title={nextProduct.name}
-              style={{ borderColor: `${product.theme.ink}24`, color: product.theme.ink }}
-              className="w-9 h-9 rounded-full border bg-white/90 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
+              style={{ color: product.theme.ink, borderColor: `${product.theme.ink}22` }}
+              className="w-8 h-8 rounded-full border bg-white/80 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -163,87 +141,161 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
         </div>
       </header>
 
-      {/* ================= HERO MAGAZINE COVER SPREAD ================= */}
+      {/* ================= EDITORIAL COVER SPREAD (UNCLIPPED & AIRY) ================= */}
       <section
-        className="relative overflow-hidden pt-8 pb-16 sm:pt-12 sm:pb-24 lg:pt-16 lg:pb-28"
+        className="relative pt-7 pb-12 sm:pt-12 sm:pb-16 lg:pt-16 lg:pb-24"
         style={{
           backgroundColor: product.theme.bg,
           backgroundImage: `
-            radial-gradient(ellipse 88% 72% at 68% 46%, ${product.theme.spotlight} 0%, transparent 72%),
-            radial-gradient(ellipse 56% 52% at 12% 24%, ${product.theme.orbA} 0%, transparent 74%),
-            radial-gradient(ellipse 54% 48% at 90% 74%, ${product.theme.orbB} 0%, transparent 74%),
-            linear-gradient(180deg, ${product.theme.bg} 0%, ${product.theme.bgBottom}88 86%, #fffdf7 100%)
+            radial-gradient(ellipse 80% 65% at 65% 42%, ${product.theme.spotlight} 0%, transparent 72%),
+            radial-gradient(ellipse 52% 48% at 10% 18%, ${product.theme.orbA} 0%, transparent 75%),
+            radial-gradient(ellipse 52% 45% at 92% 72%, ${product.theme.orbB} 0%, transparent 75%),
+            linear-gradient(180deg, ${product.theme.bg} 0%, ${product.theme.bgBottom}66 78%, #fffdf7 100%)
           `
         }}
       >
-        <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            {/* LEFT COLUMN: Editorial Magazine Feature Copy */}
-            <motion.div
-              key={`copy-${product.id}`}
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="lg:col-span-6 order-2 lg:order-1 space-y-6"
+        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+          {/* Mobile-only clean centered Magazine Header ABOVE the product (immediately readable!) */}
+          <div className="lg:hidden text-center mb-6 space-y-1.5">
+            <p
+              style={{ color: product.theme.accent }}
+              className="text-[10.5px] font-bold uppercase tracking-[0.26em]"
             >
-              {/* Issue Kicker */}
-              <div className="flex flex-wrap items-center gap-3">
-                <span
+              {product.category}
+            </p>
+            <h1
+              style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
+              className="text-[2.15rem] sm:text-5xl font-semibold leading-[1.06] tracking-tight"
+            >
+              {product.name}
+            </h1>
+            <p
+              dir="rtl"
+              style={{ color: product.theme.accent }}
+              className="text-lg sm:text-xl font-bold tracking-wide"
+            >
+              {product.arabic}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+            {/* STUDIO PRODUCT STAGE — Frameless, airy, 100% UNCLIPPED from lid to base! */}
+            <div className="lg:col-span-6 lg:order-2 flex flex-col items-center">
+              <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px] h-[250px] sm:h-[320px] lg:h-[420px] flex items-end justify-center px-6 pt-3 pb-2">
+                {/* Soft sunlit studio halo directly behind jar */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-8 inset-y-4 rounded-full opacity-75"
                   style={{
-                    color: product.theme.accent,
-                    borderColor: `${product.theme.accent}35`
+                    background: `radial-gradient(circle at 50% 54%, rgba(255,255,255,0.88) 0%, transparent 70%)`
                   }}
-                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/75 border text-[10.5px] font-bold uppercase tracking-[0.22em]"
-                >
-                  <span>N° {issueNumber}</span>
-                  <span>&bull;</span>
-                  <span>{product.category}</span>
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-500">
-                  Depuis 1960
-                </span>
+                />
+
+                {/* Single tasteful botanical sprig tucked gently beside the jar base */}
+                {accentBotanical && (
+                  <img
+                    src={accentBotanical}
+                    alt=""
+                    aria-hidden="true"
+                    draggable={false}
+                    className="pointer-events-none select-none absolute bottom-3 left-3 sm:left-6 w-20 sm:w-28 lg:w-32 h-auto object-contain opacity-90 -rotate-12 z-0"
+                    style={{ filter: 'drop-shadow(0 10px 14px rgba(38, 18, 6, 0.14))' }}
+                  />
+                )}
+
+                {/* Real Photographed Product Packshot — guaranteed 100% visible, zero top clipping */}
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={`${product.id}-${fmt.weight}-${fmt.container}`}
+                    initial={{ opacity: 0, y: 10, scale: 0.96 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -8, scale: 0.96 }}
+                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    className="relative z-10 h-full w-full flex items-end justify-center"
+                  >
+                    <img
+                      src={fmt.image}
+                      alt={`${product.name} — ${fmt.weight} (${fmt.container})`}
+                      draggable={false}
+                      style={{
+                        height: `${relHeightPct}%`,
+                        maxHeight: '100%',
+                        filter: 'drop-shadow(0 20px 24px rgba(48, 20, 6, 0.22))'
+                      }}
+                      className="w-auto max-w-[82%] object-contain object-bottom select-none"
+                    />
+                  </motion.div>
+                </AnimatePresence>
               </div>
 
-              {/* Editorial Title + Arabic Signature */}
-              <div>
+              {/* Clean Ground Shadow */}
+              <div
+                aria-hidden="true"
+                className="w-40 sm:w-48 h-4 -mt-1 rounded-full pointer-events-none opacity-45"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(45,18,6,0.55) 0%, rgba(45,18,6,0.14) 50%, transparent 76%)'
+                }}
+              />
+
+              {/* Subtle Editorial Caption Under Photo */}
+              <p
+                style={{ color: product.theme.ink }}
+                className="mt-3 text-[11px] font-semibold uppercase tracking-[0.22em] opacity-65 text-center"
+              >
+                {fmt.container} &mdash; {fmt.weight.replace(' · PET', '')}
+              </p>
+            </div>
+
+            {/* EDITORIAL COPY & FORMATS COLUMN */}
+            <motion.div
+              key={`copy-${product.id}`}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-6 lg:order-1 space-y-6 text-center lg:text-left"
+            >
+              {/* Desktop Editorial Masthead + Title */}
+              <div className="hidden lg:block space-y-3">
+                <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em]">
+                  <span style={{ color: product.theme.accent }}>{product.category}</span>
+                  <span className="text-stone-300">&bull;</span>
+                  <span className="text-stone-500">Maison ZEMZAMI · 1960</span>
+                </div>
+
                 <h1
                   style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                  className="text-4xl sm:text-5xl lg:text-[3.9rem] font-semibold leading-[1.03] tracking-tight"
+                  className="text-5xl xl:text-[3.8rem] font-semibold leading-[1.04] tracking-tight"
                 >
                   {product.name}
                 </h1>
+
                 <p
                   dir="rtl"
                   style={{ color: product.theme.accent }}
-                  className="text-2xl sm:text-[1.75rem] font-bold mt-2 tracking-wide"
+                  className="text-2xl font-bold tracking-wide"
                 >
                   {product.arabic}
                 </p>
               </div>
 
-              {/* Editorial Lead Paragraph */}
-              <p
-                style={{ borderColor: `${product.theme.accent}66` }}
-                className="text-[15.5px] sm:text-[17px] text-stone-700 leading-[1.82] pl-4 sm:pl-5 border-l-2 max-w-xl"
-              >
+              {/* Thin Hairline Divider */}
+              <div
+                className="w-12 h-[1.5px] mx-auto lg:mx-0 opacity-45"
+                style={{ backgroundColor: product.theme.accent }}
+              />
+
+              {/* Editorial Description */}
+              <p className="text-[15px] sm:text-[16.5px] text-stone-700 leading-[1.82] max-w-lg mx-auto lg:mx-0">
                 {product.description}
               </p>
 
-              {/* Interactive Real-Format Selector */}
-              <div className="pt-2 space-y-3">
-                <div className="flex items-center justify-between max-w-md">
-                  <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-stone-500">
-                    Formats disponibles
-                  </span>
-                  <span
-                    style={{ color: product.theme.ink }}
-                    className="text-xs font-semibold opacity-75"
-                  >
-                    {fmt.container}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2.5">
+              {/* Format Selector */}
+              <div className="space-y-3 pt-1">
+                <p className="text-[10.5px] font-bold uppercase tracking-[0.24em] text-stone-500">
+                  Formats disponibles
+                </p>
+                <div className="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
                   {product.formats.map((f, i) => {
                     const selected = i === formatIdx;
                     return (
@@ -260,13 +312,11 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                               }
                             : {
                                 color: product.theme.ink,
-                                borderColor: `${product.theme.ink}2e`
+                                borderColor: `${product.theme.ink}2b`
                               }
                         }
-                        className={`px-4 sm:px-5 py-2.5 rounded-full text-xs sm:text-[13px] font-bold border transition-all cursor-pointer ${
-                          selected
-                            ? 'shadow-md'
-                            : 'bg-white/80 hover:bg-white'
+                        className={`px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-semibold border transition-colors cursor-pointer ${
+                          selected ? 'shadow-sm' : 'bg-white/75 hover:bg-white'
                         }`}
                       >
                         {f.weight}
@@ -276,153 +326,48 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                 </div>
               </div>
 
-              {/* Quiet Editorial Links (Pure Vitrine — Zero e-commerce clutter!) */}
-              <div className="pt-3 flex flex-wrap items-center gap-3">
+              {/* Clean Quiet Action Links */}
+              <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs sm:text-[13px] font-semibold">
                 <button
                   type="button"
                   onClick={() => onBack('#points-de-vente')}
-                  style={{ backgroundColor: product.theme.ink }}
-                  className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-[13px] font-semibold text-[#fffdf7] hover:opacity-92 transition-opacity shadow-md cursor-pointer"
+                  style={{ color: product.theme.ink }}
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 decoration-amber-500/70 hover:opacity-75 transition-opacity cursor-pointer"
                 >
-                  <MapPin className="w-3.5 h-3.5 text-amber-300" />
-                  <span>Trouver en grandes surfaces</span>
+                  <MapPin className="w-3.5 h-3.5" style={{ color: product.theme.accent }} />
+                  <span>Où trouver ce produit ?</span>
                 </button>
+
                 <a
                   href="/catalogue/Catalogue_ZEMZAMI_2026.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
-                  style={{
-                    color: product.theme.ink,
-                    borderColor: `${product.theme.ink}30`
-                  }}
-                  className="inline-flex items-center gap-1.5 px-5 py-3 rounded-full border bg-white/80 hover:bg-white text-xs sm:text-[13px] font-semibold transition-colors"
+                  style={{ color: product.theme.ink }}
+                  className="inline-flex items-center gap-1 opacity-75 hover:opacity-100 transition-opacity"
                 >
                   <span>Catalogue 2026 (PDF)</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </div>
             </motion.div>
-
-            {/* RIGHT COLUMN: Luxury Magazine Studio Arch Portrait (100% Steady / Tabet!) */}
-            <div className="lg:col-span-6 order-1 lg:order-2 flex justify-center">
-              <div
-                className="relative w-full max-w-[490px] rounded-[34px] sm:rounded-[44px] border border-white/85 px-6 pt-8 pb-7 sm:px-10 sm:pt-12 sm:pb-9 flex flex-col items-center justify-end shadow-[0_26px_64px_rgba(48,20,8,0.09)] overflow-hidden"
-                style={{
-                  background: `radial-gradient(circle 340px at 50% 46%, rgba(255,255,255,0.92) 0%, ${product.theme.bg}d8 68%, ${product.theme.bgBottom}80 100%)`
-                }}
-              >
-                {/* Subtle Editorial Folio Watermark */}
-                <span
-                  aria-hidden="true"
-                  style={{ fontFamily: 'var(--font-editorial)', color: `${product.theme.ink}10` }}
-                  className="absolute top-4 left-6 text-6xl sm:text-7xl font-semibold leading-none select-none pointer-events-none"
-                >
-                  {issueNumber}
-                </span>
-
-                {/* Steady Framed Botanical Accents */}
-                {primaryBotanical && (
-                  <img
-                    src={primaryBotanical}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="absolute bottom-14 -left-3 sm:left-2 w-28 sm:w-36 h-auto object-contain opacity-88 pointer-events-none select-none -rotate-12 z-0"
-                    style={{ filter: 'drop-shadow(0 14px 18px rgba(38, 18, 6, 0.14))' }}
-                  />
-                )}
-                {secondaryBotanical && (
-                  <img
-                    src={secondaryBotanical}
-                    alt=""
-                    aria-hidden="true"
-                    draggable={false}
-                    className="absolute top-8 -right-2 sm:right-3 w-20 sm:w-28 h-auto object-contain opacity-75 pointer-events-none select-none rotate-18 z-0"
-                    style={{ filter: 'drop-shadow(0 12px 16px rgba(38, 18, 6, 0.12))' }}
-                  />
-                )}
-
-                {/* Real Photographed Product Packshot */}
-                <div className="relative z-10 h-[285px] sm:h-[375px] w-full flex items-end justify-center">
-                  <AnimatePresence mode="wait">
-                    <motion.div
-                      key={`${product.id}-${fmt.weight}-${fmt.container}`}
-                      initial={{ opacity: 0, y: 12, scale: 0.94 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -10, scale: 0.95 }}
-                      transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                      className="flex items-end justify-center"
-                    >
-                      <img
-                        src={fmt.image}
-                        alt={`${product.name} — ${fmt.weight} (${fmt.container})`}
-                        draggable={false}
-                        style={{
-                          height: `${heroImgPx}px`,
-                          maxHeight: '360px',
-                          filter:
-                            'drop-shadow(0 26px 28px rgba(48, 20, 6, 0.24)) drop-shadow(0 6px 10px rgba(48, 20, 6, 0.12))'
-                        }}
-                        className="w-auto max-w-[270px] sm:max-w-[320px] object-contain select-none"
-                      />
-                    </motion.div>
-                  </AnimatePresence>
-                </div>
-
-                {/* Soft Studio Pedestal Shadow */}
-                <div
-                  aria-hidden="true"
-                  className="w-44 h-5 rounded-full mt-1 pointer-events-none opacity-45"
-                  style={{
-                    background:
-                      'radial-gradient(ellipse at center, rgba(45,18,6,0.58) 0%, rgba(45,18,6,0.16) 50%, transparent 76%)'
-                  }}
-                />
-
-                {/* Clean Active Format Caption */}
-                <div className="relative z-10 mt-3 text-center">
-                  <span
-                    style={{ color: product.theme.ink }}
-                    className="inline-block px-4 py-1 rounded-full bg-white/75 text-[11px] font-bold uppercase tracking-[0.18em]"
-                  >
-                    {fmt.container} &bull; {fmt.weight.replace(' · PET', '')}
-                  </span>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= SENSORY PROFILE & SPECS (MAGAZINE 3-COLUMN STRIP) ================= */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
+      {/* ================= SENSORY PROFILE — CLEAN PRINT EDITORIAL STRIP ================= */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-6 sm:py-10">
         <div
-          className="border-y py-8 sm:py-10 grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-0 sm:divide-x"
-          style={{
-            borderColor: `${product.theme.ink}1c`,
-            '--tw-divide-opacity': 1
-          }}
+          className="border-y py-7 sm:py-9 grid grid-cols-1 sm:grid-cols-3 gap-6 sm:gap-8 text-center sm:text-left"
+          style={{ borderColor: `${product.theme.ink}1a` }}
         >
-          {product.specs.map((spec, idx) => (
-            <div
-              key={`${product.id}-spec-${spec.label}`}
-              className="sm:px-8 first:sm:pl-0 last:sm:pr-0 space-y-2"
-              style={{ borderColor: `${product.theme.ink}18` }}
-            >
-              <div className="flex items-center gap-2.5">
-                <span
-                  style={{ color: product.theme.accent }}
-                  className="text-[11px] font-bold tracking-[0.2em]"
-                >
-                  0{idx + 1}
-                </span>
-                <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-stone-400">
-                  {spec.label}
-                </span>
-              </div>
+          {product.specs.map((spec) => (
+            <div key={`${product.id}-spec-${spec.label}`} className="space-y-1.5">
+              <span className="block text-[10.5px] font-bold uppercase tracking-[0.24em] text-stone-400">
+                {spec.label}
+              </span>
               <p
                 style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                className="text-2xl sm:text-[1.75rem] font-semibold leading-snug"
+                className="text-xl sm:text-2xl font-semibold leading-snug"
               >
                 {spec.value}
               </p>
@@ -431,52 +376,48 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
         </div>
       </section>
 
-      {/* ================= COMPLETE FORMATS FAMILY LINEUP (CATALOGUE SPREAD) ================= */}
+      {/* ================= LA FAMILLE DE FORMATS (PROPORTIONAL GALLERY LINEUP) ================= */}
       {product.formats.length > 1 && (
-        <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
-            <div>
-              <span
-                style={{ color: product.theme.accent }}
-                className="block text-[11px] font-bold uppercase tracking-[0.24em] mb-1.5"
-              >
-                La Famille de Formats
-              </span>
-              <h2
-                style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                className="text-3xl sm:text-4xl font-semibold tracking-tight"
-              >
-                Choisissez votre format
-              </h2>
-            </div>
-            <p className="text-xs sm:text-sm text-stone-500 max-w-sm">
-              Cliquez sur un format pour l&apos;observer en détail dans le portrait ci-dessus.
-            </p>
+        <section className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+          <div className="text-center sm:text-left mb-7">
+            <span
+              style={{ color: product.theme.accent }}
+              className="block text-[10.5px] font-bold uppercase tracking-[0.26em] mb-1"
+            >
+              Échelle des formats
+            </span>
+            <h2
+              style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
+              className="text-2xl sm:text-3xl font-semibold"
+            >
+              Tous les conditionnements
+            </h2>
           </div>
 
           <div
-            className="rounded-[30px] border p-6 sm:p-10"
-            style={{
-              backgroundColor: `${product.theme.bg}aa`,
-              borderColor: `${product.theme.ink}16`
-            }}
+            className="rounded-3xl px-4 py-8 sm:px-10 sm:py-10"
+            style={{ backgroundColor: `${product.theme.bg}99` }}
           >
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-5 sm:gap-8 items-end justify-items-center">
+            <div
+              className={`grid gap-6 sm:gap-8 items-end justify-items-center ${
+                product.formats.length === 2
+                  ? 'grid-cols-2 max-w-lg mx-auto'
+                  : product.formats.length === 3
+                    ? 'grid-cols-3 max-w-2xl mx-auto'
+                    : 'grid-cols-2 sm:grid-cols-4'
+              }`}
+            >
               {product.formats.map((f, idx) => {
                 const isSelected = idx === formatIdx;
-                const thumbPx = Math.round(185 * (f.relH || 1));
+                const pct = Math.max(54, Math.min(100, Math.round((f.relH || 1) * 100)));
                 return (
                   <button
-                    key={`lineup-${product.id}-${f.weight}-${f.container}`}
+                    key={`family-${product.id}-${f.weight}-${f.container}`}
                     type="button"
                     onClick={() => setFormatIdx(idx)}
-                    style={{
-                      borderColor: isSelected ? product.theme.ink : 'transparent',
-                      backgroundColor: isSelected ? 'rgba(255,255,255,0.92)' : 'rgba(255,255,255,0.45)'
-                    }}
-                    className="w-full rounded-3xl border-2 px-4 pt-6 pb-5 flex flex-col items-center justify-end transition-all hover:bg-white/85 cursor-pointer"
+                    className="group w-full flex flex-col items-center cursor-pointer focus:outline-none"
                   >
-                    <div className="h-[190px] flex items-end justify-center w-full">
+                    <div className="h-[135px] sm:h-[175px] w-full flex items-end justify-center px-2">
                       <img
                         src={f.image}
                         alt={`${product.name} ${f.weight}`}
@@ -484,22 +425,30 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                         decoding="async"
                         draggable={false}
                         style={{
-                          height: `${thumbPx}px`,
-                          maxHeight: '185px',
-                          filter: 'drop-shadow(0 14px 16px rgba(48, 20, 6, 0.18))'
+                          height: `${pct}%`,
+                          maxHeight: '100%',
+                          filter: 'drop-shadow(0 12px 14px rgba(48, 20, 6, 0.16))'
                         }}
-                        className="w-auto object-contain select-none"
+                        className="w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1 select-none"
                       />
                     </div>
-                    <span
-                      style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                      className="text-xl sm:text-2xl font-bold mt-4 leading-none"
+
+                    <div
+                      className="mt-4 pt-2.5 w-full max-w-[120px] border-t-2 transition-colors text-center"
+                      style={{
+                        borderColor: isSelected ? product.theme.ink : 'transparent'
+                      }}
                     >
-                      {f.weight.replace(' · PET', '')}
-                    </span>
-                    <span className="text-[11px] font-medium text-stone-500 mt-1 text-center">
-                      {f.container}
-                    </span>
+                      <span
+                        style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
+                        className="block text-lg sm:text-xl font-bold leading-none"
+                      >
+                        {f.weight.replace(' · PET', '')}
+                      </span>
+                      <span className="block text-[11px] text-stone-500 mt-1">
+                        {f.container}
+                      </span>
+                    </div>
                   </button>
                 );
               })}
@@ -508,106 +457,90 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
         </section>
       )}
 
-      {/* ================= EDITORIAL FEATURE SPREAD: TASTING NOTE & SAVOIR-FAIRE ================= */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
-          {/* LEFT: Editorial Pull-Quote Card (Tasting Tip / Ritual) */}
+      {/* ================= EDITORIAL STORY: TASTING NOTE & SAVOIR-FAIRE ================= */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-12">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+          {/* Deep Heritage Pull-Quote */}
           <div
-            className="lg:col-span-7 rounded-[30px] sm:rounded-[36px] p-7 sm:p-11 text-[#fffaf0] relative overflow-hidden flex flex-col justify-between gap-8 shadow-[0_22px_54px_rgba(44,12,14,0.18)]"
+            className="lg:col-span-7 rounded-3xl p-7 sm:p-10 text-[#fffaf0] flex flex-col justify-between gap-7"
             style={{
-              background: 'linear-gradient(142deg, #431013 0%, #631b1f 54%, #310a0d 100%)'
+              background: 'linear-gradient(140deg, #431013 0%, #5e191d 55%, #2f090c 100%)'
             }}
           >
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-25"
-              style={{
-                background: 'radial-gradient(circle, rgba(246, 185, 59, 0.72) 0%, transparent 70%)'
-              }}
-            />
-
-            <div className="relative z-10 space-y-5">
-              <div className="inline-flex items-center gap-2 text-amber-300 text-[11px] font-bold uppercase tracking-[0.24em]">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>{tipHeading}</span>
-              </div>
-
+            <div className="space-y-4">
+              <span className="block text-[10.5px] font-bold uppercase tracking-[0.26em] text-amber-300">
+                {tipHeading}
+              </span>
               <blockquote
                 style={{ fontFamily: 'var(--font-editorial)' }}
-                className="text-2xl sm:text-3xl lg:text-[2.15rem] italic font-medium leading-[1.32] text-[#fffaf0]"
+                className="text-2xl sm:text-[1.9rem] italic font-medium leading-[1.35] text-[#fffaf0] pl-4 border-l-2 border-amber-400/70"
               >
                 &laquo;&nbsp;{product.tip}&nbsp;&raquo;
               </blockquote>
             </div>
 
-            <div className="relative z-10 pt-5 border-t border-amber-200/18 flex flex-wrap items-center justify-between gap-3 text-xs text-amber-100/75">
-              <span>Maison ZEMZAMI · Savoir-faire marocain depuis 1960</span>
-              <span dir="rtl" className="font-bold text-amber-300 text-sm">
+            <div className="pt-4 border-t border-white/12 flex items-center justify-between text-xs text-amber-100/70">
+              <span>Maison ZEMZAMI · Depuis 1960</span>
+              <span dir="rtl" className="text-amber-300 font-bold text-sm">
                 الزمزامي
               </span>
             </div>
           </div>
 
-          {/* RIGHT: Authentic Quality & Conservation Editorial Card (Catalogue p. 02) */}
+          {/* Minimalist Conservation & Authenticity Editorial Column */}
           <div
-            className="lg:col-span-5 rounded-[30px] sm:rounded-[36px] p-7 sm:p-9 border flex flex-col justify-between gap-6"
-            style={{
-              backgroundColor: `${product.theme.bg}cc`,
-              borderColor: `${product.theme.ink}18`
-            }}
+            className="lg:col-span-5 rounded-3xl p-7 sm:p-9 border flex flex-col justify-between gap-6 bg-white/70"
+            style={{ borderColor: `${product.theme.ink}16` }}
           >
             {isTea ? (
-              <div className="space-y-3.5">
-                <div
+              <div className="space-y-3">
+                <span
                   style={{ color: product.theme.accent }}
-                  className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em]"
+                  className="block text-[10.5px] font-bold uppercase tracking-[0.24em]"
                 >
-                  <Leaf className="w-4 h-4" />
-                  <span>Sélection Chaâra Supérieure</span>
-                </div>
+                  Qualité Chaâra
+                </span>
                 <h3
                   style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                  className="text-2xl sm:text-[1.75rem] font-semibold leading-tight"
+                  className="text-2xl font-semibold leading-snug"
                 >
-                  L&apos;art du thé à la menthe marocain
+                  L&apos;art du thé à la menthe
                 </h3>
-                <p className="text-sm text-stone-700 leading-relaxed">
-                  Un thé vert de Chine finement sélectionné pour offrir une liqueur claire, une
-                  mousse généreuse et un parfum authentique qui accompagne naturellement nos miels.
+                <p className="text-sm text-stone-600 leading-[1.75]">
+                  Feuilles roulées fines sélectionnées en Chine pour une infusion dorée, généreuse
+                  et parfumée, idéale avec les miels de la maison.
                 </p>
                 <p dir="rtl" style={{ color: product.theme.accent }} className="text-sm font-bold">
                   شاي الصين الأخضر شعرة جودة رفيعة
                 </p>
               </div>
             ) : (
-              <div className="space-y-3.5">
-                <div
+              <div className="space-y-3">
+                <span
                   style={{ color: product.theme.accent }}
-                  className="inline-flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.22em]"
+                  className="block text-[10.5px] font-bold uppercase tracking-[0.24em]"
                 >
-                  <Droplets className="w-4 h-4" />
-                  <span>Bon à savoir</span>
-                </div>
+                  Authenticité naturelle
+                </span>
                 <h3
                   style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                  className="text-2xl sm:text-[1.75rem] font-semibold leading-tight"
+                  className="text-2xl font-semibold leading-snug"
                 >
                   Votre miel cristallise ?
                 </h3>
-                <p className="text-sm text-stone-700 leading-relaxed">
-                  C&apos;est un phénomène 100 % naturel et un véritable signe d&apos;authenticité.
-                  Pour le retrouver liquide, chauffez délicatement le pot au bain-marie sans dépasser
-                  40&nbsp;°C.
+                <p className="text-sm text-stone-600 leading-[1.75]">
+                  C&apos;est naturel et c&apos;est un signe de pureté. Pour le retrouver liquide,
+                  chauffez délicatement le pot au bain-marie, sans dépasser 40&nbsp;°C.
                 </p>
                 {isTin && (
-                  <p className="text-xs text-stone-600 leading-relaxed">
-                    Refermez bien la boîte métal après usage et conservez-la à l&apos;abri de
+                  <p className="text-xs text-stone-500 leading-relaxed">
+                    Refermez bien la boîte après usage et conservez-la à l&apos;abri de
                     l&apos;humidité et de la chaleur.
                   </p>
                 )}
                 {isPetitAbi && (
-                  <p className="text-xs font-semibold text-stone-700 leading-relaxed">
-                    Note : le miel ne convient pas aux enfants de moins d&apos;un an.
+                  <p className="text-xs font-semibold text-stone-600">
+                    Le miel ne convient pas aux enfants de moins d&apos;un an.
                   </p>
                 )}
                 <p dir="rtl" style={{ color: product.theme.accent }} className="text-sm font-bold">
@@ -616,46 +549,36 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
               </div>
             )}
 
-            <ul className="space-y-2.5 pt-4 border-t border-stone-900/10 text-xs sm:text-[13px] font-semibold text-stone-700">
-              <li className="flex items-center gap-2.5">
-                <ShieldCheck className="w-4 h-4 shrink-0" style={{ color: product.theme.accent }} />
-                <span>Conditionné sous autorisation sanitaire</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: product.theme.accent }} />
-                <span>{isTea ? 'Origine Chine · Qualité Chaâra' : '100 % pur, naturel et authentique'}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <MapPin className="w-4 h-4 shrink-0" style={{ color: product.theme.accent }} />
-                <span>Disponible dans les grandes surfaces au Maroc</span>
-              </li>
-            </ul>
+            <div className="pt-4 border-t border-stone-200/80 space-y-1.5 text-xs text-stone-600 font-medium">
+              <p>&bull; Conditionné sous autorisation sanitaire</p>
+              <p>&bull; {isTea ? 'Origine Chine · Qualité supérieure' : 'Miel 100 % pur et naturel'}</p>
+              <p>&bull; Disponible en grandes surfaces au Maroc</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* ================= MAGAZINE BOTTOM INDEX: DÉCOUVRIR AUSSI ================= */}
-      <section className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-8 pb-16 sm:pt-12 sm:pb-20">
-        <div className="flex items-end justify-between gap-4 mb-8">
+      {/* ================= DISCOVER MORE IN THE COLLECTION ================= */}
+      <section className="max-w-6xl mx-auto px-5 sm:px-8 pt-6 pb-16 sm:pt-10 sm:pb-20">
+        <div className="flex items-end justify-between mb-7">
           <div>
-            <span className="block text-[11px] font-bold uppercase tracking-[0.24em] text-amber-700 mb-1">
-              Poursuivre la découverte
+            <span className="block text-[10.5px] font-bold uppercase tracking-[0.24em] text-stone-400 mb-1">
+              La Collection
             </span>
             <h2
               style={{ fontFamily: 'var(--font-editorial)' }}
-              className="text-3xl sm:text-4xl font-semibold text-[#4a1414]"
+              className="text-2xl sm:text-3xl font-semibold text-[#4a1414]"
             >
-              Aussi dans la gamme Zemzami
+              Découvrir aussi
             </h2>
           </div>
 
           <button
             type="button"
             onClick={() => onBack()}
-            className="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.16em] text-[#6b1d1d] hover:opacity-75 transition-opacity cursor-pointer"
+            className="text-xs font-semibold text-[#6b1d1d] underline underline-offset-4 hover:opacity-75 transition-opacity cursor-pointer"
           >
-            <span>Voir toute la gamme</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            Toute la gamme
           </button>
         </div>
 
@@ -665,40 +588,31 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
               key={`more-${item.id}`}
               type="button"
               onClick={() => onSelectProduct(item.id)}
-              style={{
-                backgroundColor: item.theme.bg,
-                borderColor: `${item.theme.ink}16`
-              }}
-              className="group rounded-[26px] border p-4 sm:p-6 text-left flex flex-col justify-between gap-4 transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
+              style={{ backgroundColor: `${item.theme.bg}cc` }}
+              className="group rounded-2xl p-4 sm:p-6 text-center flex flex-col items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
             >
-              <div className="h-[150px] sm:h-[185px] w-full flex items-center justify-center">
+              <div className="h-[125px] sm:h-[155px] w-full flex items-end justify-center pt-1">
                 <img
                   src={item.image}
                   alt={item.name}
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  style={{ filter: 'drop-shadow(0 14px 16px rgba(48, 20, 6, 0.16))' }}
-                  className="max-h-[145px] sm:max-h-[175px] w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+                  style={{ filter: 'drop-shadow(0 10px 12px rgba(48, 20, 6, 0.14))' }}
+                  className="max-h-full max-w-[85%] w-auto object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
                 />
               </div>
               <div>
-                <span
-                  style={{ color: item.theme.accent }}
-                  className="block text-[10px] font-bold uppercase tracking-[0.18em] mb-1"
-                >
-                  {item.page}
-                </span>
                 <h3
                   style={{ fontFamily: 'var(--font-editorial)', color: item.theme.ink }}
-                  className="text-lg sm:text-xl font-semibold leading-tight"
+                  className="text-base sm:text-lg font-semibold leading-snug"
                 >
                   {item.name}
                 </h3>
                 <span
                   dir="rtl"
                   style={{ color: item.theme.accent }}
-                  className="block text-xs sm:text-sm font-bold mt-0.5"
+                  className="block text-xs font-bold mt-0.5"
                 >
                   {item.arabic}
                 </span>
@@ -708,56 +622,38 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
         </div>
       </section>
 
-      {/* ================= COMPACT EDITORIAL COLOPHON FOOTER ================= */}
-      <footer className="bg-[#140708] text-amber-100/80 py-10 sm:py-12 px-5 sm:px-8">
-        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
+      {/* ================= MINIMAL EDITORIAL FOOTER ================= */}
+      <footer className="bg-[#140708] text-amber-100/75 py-9 px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-xs">
+          <div className="flex items-center gap-3">
             <img
               src="/assets/zemzami_logo.png"
               alt="Maison ZEMZAMI"
-              className="h-10 w-auto object-contain"
+              className="h-9 w-auto object-contain"
               draggable={false}
             />
-            <div className="text-xs text-amber-100/65">
-              <p className="font-semibold text-amber-50">Maison ZEMZAMI · Depuis 1960</p>
-              <p>Miels authentiques du Maroc &amp; Thé vert 4011</p>
-            </div>
+            <span>Maison ZEMZAMI · Depuis 1960</span>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-xs font-medium">
-            <a
-              href="tel:+212661998674"
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
-            >
+          <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+            <a href="tel:+212661998674" className="inline-flex items-center gap-1.5 hover:text-amber-300">
               <Phone className="w-3.5 h-3.5 text-amber-400" />
               <span>06 61 99 86 74</span>
             </a>
-            <a
-              href="tel:+212661236973"
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
-            >
+            <a href="tel:+212661236973" className="inline-flex items-center gap-1.5 hover:text-amber-300">
               <Phone className="w-3.5 h-3.5 text-amber-400" />
               <span>06 61 23 69 73</span>
             </a>
             <a
               href="mailto:Foodprocess.zemzami@gmail.com"
-              className="inline-flex items-center gap-1.5 hover:text-amber-300 transition-colors"
+              className="inline-flex items-center gap-1.5 hover:text-amber-300"
             >
               <Mail className="w-3.5 h-3.5 text-amber-400" />
               <span>Foodprocess.zemzami@gmail.com</span>
             </a>
           </div>
-
-          <button
-            type="button"
-            onClick={() => onBack()}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 hover:bg-amber-400 hover:text-[#2a080a] text-xs font-semibold text-amber-100 transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Retour au site</span>
-          </button>
         </div>
       </footer>
-    </div>
+    </article>
   );
 }
