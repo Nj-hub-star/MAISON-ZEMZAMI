@@ -480,17 +480,7 @@ export default function ZemzamiLineup3D() {
       rafId = requestAnimationFrame(animate);
     }
 
-    const onWindowMouseMove = (e) => {
-      if (!isVisible) return;
-      const nx = (e.clientX / window.innerWidth) * 2 - 1;
-      const ny = -(e.clientY / window.innerHeight) * 2 + 1;
-      targetCam.x = nx * 0.72;
-      targetCam.y = camLookY + ny * 0.14;
-      targetLight.x = 4.5 + nx * 3.0;
-      targetLight.y = 6.5 + ny * 1.4;
-      requestRender();
-    };
-
+    // Keep 3D camera & studio lighting TABET (steady — zero shifting when moving the mouse)
     const onCanvasPointerMove = (e) => {
       const hit = getHitProductId(e.clientX, e.clientY);
       if (hit !== hoveredId) {
@@ -515,7 +505,6 @@ export default function ZemzamiLineup3D() {
       requestRender();
     };
 
-    window.addEventListener('mousemove', onWindowMouseMove, { passive: true });
     canvas.addEventListener('pointermove', onCanvasPointerMove, { passive: true });
     canvas.addEventListener('pointerleave', onCanvasPointerLeave, { passive: true });
     window.addEventListener('resize', onResize);
@@ -536,7 +525,6 @@ export default function ZemzamiLineup3D() {
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       ro.disconnect();
-      window.removeEventListener('mousemove', onWindowMouseMove);
       canvas.removeEventListener('pointermove', onCanvasPointerMove);
       canvas.removeEventListener('pointerleave', onCanvasPointerLeave);
       window.removeEventListener('resize', onResize);

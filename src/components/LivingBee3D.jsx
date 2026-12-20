@@ -135,6 +135,14 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
     let cachedAnchor = null;
     let choreographyDirty = true;
     let lastScrollY = -1;
+    const mountTime = performance.now();
+
+    const getCurrentScrollY = () => {
+      if (window.__lenis && typeof window.__lenis.scroll === 'number') {
+        return window.__lenis.scroll;
+      }
+      return window.scrollY;
+    };
 
     const computeOrangerForageTarget = (forageScale) => {
       if (!cachedAnchor || !cachedAnchor.isConnected) {
@@ -172,7 +180,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       return factor;
     };
 
-    const computeJarLidWorldPos = (beeScale) => {
+    const computeJarLidWorldPos = (beeScale, atRest = false) => {
       const perchZ = -2.75;
       if (!cachedJarCanvas || !cachedJarCanvas.isConnected) {
         cachedJarCanvas = document.getElementById('zemzami-hero-canvas');
@@ -195,7 +203,9 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       const lidNdcY = (0.945 - (-0.04)) / halfH;
       const lidFracY = (1.0 - lidNdcY) * 0.5;
       const lidPxX = jarRect.left + jarRect.width * 0.514;
-      const lidPxY = jarRect.top + jarRect.height * lidFracY;
+      // When taking off on scroll, anchor takeoff to the jar's resting (scrollY=0) Y so scrolling never drags the bee off the top edge
+      const restTop = atRest ? jarRect.top + window.scrollY : jarRect.top;
+      const lidPxY = restTop + jarRect.height * lidFracY;
 
       const vFovRad = THREE.MathUtils.degToRad(camera.fov);
       const dist = camera.position.z - perchZ;
@@ -212,7 +222,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
 
     const computeChoreography = () => {
       choreographyDirty = false;
-      const curScrollY = window.scrollY;
+      const curScrollY = Math.max(0, getCurrentScrollY());
       lastScrollY = curScrollY;
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
       scrollProgress = Math.max(0, Math.min(1, curScrollY / maxScroll));
@@ -226,8 +236,12 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       const halfSpanX = planeW * 0.44 * beeScale;
       maxScreenX = Math.max(0.2, cruiseHalfW - halfSpanX - 0.08);
 
-      if (scrollProgress <= 0.004) {
-        const perchPos = computeJarLidWorldPos(beeScale);
+      // Fast, responsive pixel-based liftoff (~220-340px) instead of 20% of full document height
+      const takeoffStartPx = 4;
+      const takeoffEndPx = Math.min(maxScroll * 0.14, Math.min(Math.max(vh * 0.38, 220), 340));
+
+      if (curScrollY <= takeoffStartPx) {
+        const perchPos = computeJarLidWorldPos(beeScale, false);
         flightFactor = 0.0;
         forageFactor = 0.0;
         target.copy(perchPos);
@@ -238,22 +252,29 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
           beeRoot.scale.setScalar(curScale);
           hasSnappedPerch = true;
         }
-      } else if (scrollProgress < 0.2) {
-        const perchPos = computeJarLidWorldPos(beeScale);
-        const tApproach = smoothstep(0.004, 0.2, scrollProgress);
-        flightFactor = smoothstep(0.003, 0.025, scrollProgress);
+      } else if (curScrollY < takeoffEndPx) {
+        const perchPos = computeJarLidWorldPos(beeScale, true);
+        const tApproach = smoothstep(takeoffStartPx, takeoffEndPx, curScrollY);
+        flightFactor = smoothstep(takeoffStartPx, Math.min(85, takeoffEndPx * 0.35), curScrollY);
         forageFactor = 0.0;
 
         const rightEndX = maxScreenX * 0.82;
-        const arcLift = Math.sin(tApproach * Math.PI) * 0.22;
+        const arcLift = Math.sin(tApproach * Math.PI) * 0.14;
         target.set(
           perchPos.x + (rightEndX - perchPos.x) * tApproach,
           perchPos.y + (0.34 - perchPos.y) * tApproach + arcLift,
           perchPos.z + (0.95 - perchPos.z) * tApproach
         );
+        if (!hasSnappedPerch) {
+          pos.copy(target);
+          curScale = beeScale;
+          beeRoot.position.copy(pos);
+          beeRoot.scale.setScalar(curScale);
+          hasSnappedPerch = true;
+        }
       } else {
         flightFactor = 1.0;
-        const cruiseNorm = (scrollProgress - 0.2) / 0.8;
+        const cruiseNorm = (curScrollY - takeoffEndPx) / Math.max(1, maxScroll - takeoffEndPx);
         sampleRightToLeftCruise(cruiseNorm, maxScreenX, cruisePosVec);
 
         forageFactor = computeOrangerForageTarget(beeScale);
@@ -264,6 +285,13 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
           target.y += transitionArcY;
         } else {
           target.copy(cruisePosVec);
+        }
+        if (!hasSnappedPerch) {
+          pos.copy(target);
+          curScale = beeScale;
+          beeRoot.position.copy(pos);
+          beeRoot.scale.setScalar(curScale);
+          hasSnappedPerch = true;
         }
       }
     };
@@ -550,8 +578,10 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       lastTime = now;
       elapsed += dt;
 
-      // Refresh choreography ONLY if scrolled/resized or near blossom (ZERO idle DOM layout reflows!)
-      if (choreographyDirty || window.scrollY !== lastScrollY || forageFactor > 0.01) {
+      // Refresh choreography if scrolled/resized, during hero jar entrance settle, or near blossom (ZERO idle DOM layout reflows!)
+      const liveScrollY = Math.max(0, getCurrentScrollY());
+      const settlingHeroPerch = liveScrollY <= 4 && now - mountTime < 1100;
+      if (choreographyDirty || Math.abs(liveScrollY - lastScrollY) > 0.1 || settlingHeroPerch || forageFactor > 0.01) {
         computeChoreography();
       }
 

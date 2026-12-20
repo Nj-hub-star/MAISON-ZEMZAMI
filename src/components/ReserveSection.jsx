@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AnimatePresence,
   motion,
@@ -129,26 +130,121 @@ function ScatteredBotanical3D({ item, dir, idx, mouseX, mouseY }) {
 
 // ============================================================================
 // REAL-FORMAT STUDIO PRODUCT DETAIL MODAL (Pure Vitrine — Zero Order Button!)
+// Rendered via document.body Portal (z-[9999]) with airtight scroll lock!
 // ============================================================================
 function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
   const fmt = product.formats[formatIdx] || product.formats[0];
+  const cardRef = useRef(null);
 
-  // Subtle tactile 3D tilt when hovering over the real studio packshot inside the modal
-  const rawTiltX = useMotionValue(0);
-  const rawTiltY = useMotionValue(0);
-  const tiltY = useSpring(useTransform(rawTiltX, [-1, 1], [-10, 10]), { stiffness: 180, damping: 20 });
-  const tiltX = useSpring(useTransform(rawTiltY, [-1, 1], [7, -7]), { stiffness: 180, damping: 20 });
+  // Lock background page scroll completely (Desktop + Mobile + Lenis + Keyboard) while modal is open
+  useEffect(() => {
+    const html = document.documentElement;
+    const body = document.body;
+    const prevHtmlOverflow = html.style.overflow;
+    const prevBodyOverflow = body.style.overflow;
+    const prevHtmlOverscroll = html.style.overscrollBehavior;
+    const prevBodyOverscroll = body.style.overscrollBehavior;
+    const prevHtmlTouchAction = html.style.touchAction;
+    const prevBodyTouchAction = body.style.touchAction;
+    const prevBodyPaddingRight = body.style.paddingRight;
 
-  const handlePhotoMove = (e) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    rawTiltX.set(((e.clientX - r.left) / r.width) * 2 - 1);
-    rawTiltY.set(((e.clientY - r.top) / r.height) * 2 - 1);
-  };
+    const scrollbarWidth = Math.max(0, window.innerWidth - html.clientWidth);
+    if (window.__lenis && typeof window.__lenis.stop === 'function') {
+      window.__lenis.stop();
+    }
 
-  const handlePhotoLeave = () => {
-    rawTiltX.set(0);
-    rawTiltY.set(0);
-  };
+    html.style.overflow = 'hidden';
+    body.style.overflow = 'hidden';
+    html.style.overscrollBehavior = 'none';
+    body.style.overscrollBehavior = 'none';
+    html.style.touchAction = 'none';
+    body.style.touchAction = 'none';
+    if (scrollbarWidth > 0) {
+      body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    let lastTouchY = 0;
+
+    const canCardScrollInDirection = (target, deltaY) => {
+      const card = cardRef.current;
+      if (!card || !(target instanceof Node) || !card.contains(target)) return false;
+      const maxScrollTop = card.scrollHeight - card.clientHeight;
+      if (maxScrollTop <= 1) return false;
+      if (deltaY < 0 && card.scrollTop <= 0) return false;
+      if (deltaY > 0 && card.scrollTop >= maxScrollTop - 1) return false;
+      return true;
+    };
+
+    const onWheel = (e) => {
+      if (!canCardScrollInDirection(e.target, e.deltaY)) {
+        e.preventDefault();
+      }
+    };
+
+    const onTouchStart = (e) => {
+      if (e.touches && e.touches.length > 0) {
+        lastTouchY = e.touches[0].clientY;
+      }
+    };
+
+    const onTouchMove = (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      const curY = e.touches[0].clientY;
+      const deltaY = lastTouchY - curY;
+      lastTouchY = curY;
+      if (!canCardScrollInDirection(e.target, deltaY)) {
+        e.preventDefault();
+      }
+    };
+
+    const blockedKeys = new Set([
+      'ArrowUp',
+      'ArrowDown',
+      'PageUp',
+      'PageDown',
+      'Home',
+      'End',
+      ' '
+    ]);
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (blockedKeys.has(e.key)) {
+        const card = cardRef.current;
+        const canScroll = card && card.scrollHeight > card.clientHeight + 1;
+        if (!canScroll) {
+          e.preventDefault();
+        }
+      }
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
+    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
+    window.addEventListener('keydown', onKeyDown, { capture: true });
+
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true });
+      window.removeEventListener('touchstart', onTouchStart, { capture: true });
+      window.removeEventListener('touchmove', onTouchMove, { capture: true });
+      window.removeEventListener('keydown', onKeyDown, { capture: true });
+
+      html.style.overflow = prevHtmlOverflow;
+      body.style.overflow = prevBodyOverflow;
+      html.style.overscrollBehavior = prevHtmlOverscroll;
+      body.style.overscrollBehavior = prevBodyOverscroll;
+      html.style.touchAction = prevHtmlTouchAction;
+      body.style.touchAction = prevBodyTouchAction;
+      body.style.paddingRight = prevBodyPaddingRight;
+
+      if (window.__lenis && typeof window.__lenis.start === 'function') {
+        window.__lenis.start();
+      }
+    };
+  }, [onClose]);
 
   // True visual height calibrated per real format (e.g. 125g looks authentically petite next to 900g!)
   const maxDisplayPx = 285;
@@ -156,13 +252,16 @@ function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
 
   return (
     <motion.div
+      data-lenis-prevent
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       onClick={onClose}
-      className="fixed inset-0 z-50 bg-stone-950/55 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-y-auto"
+      className="fixed inset-0 z-[9999] bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden overscroll-none touch-none"
     >
       <motion.div
+        ref={cardRef}
+        data-lenis-prevent
         initial={{ opacity: 0, y: 32, scale: 0.96 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
         exit={{ opacity: 0, y: 20, scale: 0.97 }}
@@ -175,7 +274,7 @@ function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
             linear-gradient(158deg, rgba(255,255,255,0.48) 0%, ${product.theme.bgBottom} 100%)
           `
         }}
-        className="relative w-full max-w-3xl max-h-[92svh] overflow-y-auto rounded-[28px] sm:rounded-[34px] border border-white/85 shadow-2xl p-5 sm:p-9 my-auto"
+        className="relative w-full max-w-3xl max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y rounded-[28px] sm:rounded-[34px] border border-white/85 shadow-2xl p-5 sm:p-9 my-auto"
       >
         <button
           type="button"
@@ -188,13 +287,8 @@ function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
         </button>
 
         <div className="grid grid-cols-1 md:grid-cols-[275px_1fr] gap-6 sm:gap-9 items-center">
-          {/* LEFT: Authentic Per-Format Studio Photograph (swaps to the EXACT real packaging when clicking any weight!) */}
-          <div
-            onMouseMove={handlePhotoMove}
-            onMouseLeave={handlePhotoLeave}
-            className="relative flex flex-col items-center justify-end min-h-[260px] sm:min-h-[320px] pt-4 pb-2"
-            style={{ perspective: '950px' }}
-          >
+          {/* LEFT: Authentic Per-Format Studio Photograph (steady/tabet — zero mouse wobble!) */}
+          <div className="relative flex flex-col items-center justify-end min-h-[260px] sm:min-h-[320px] pt-4 pb-2">
             {product.modalBotanical && (
               <img
                 src={product.modalBotanical}
@@ -213,7 +307,6 @@ function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -10, scale: 0.94 }}
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ rotateY: tiltY, rotateX: tiltX, transformStyle: 'preserve-3d' }}
                   className="flex items-end justify-center"
                 >
                   <img
@@ -797,6 +890,7 @@ export default function ReserveSection() {
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0, moved: false });
 
   const handleStagePointerDown = (e) => {
+    if (detailProduct) return;
     dragRef.current = {
       active: true,
       startX: e.clientX,
@@ -807,19 +901,12 @@ export default function ReserveSection() {
   };
 
   const handleStagePointerMove = (e) => {
+    if (detailProduct || !dragRef.current.active) return;
     const r = e.currentTarget.getBoundingClientRect();
-    const nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-    const ny = ((e.clientY - r.top) / r.height) * 2 - 1;
-    mouseRef.current = { x: nx, y: ny };
-    rawMouseX.set(nx);
-    rawMouseY.set(ny);
-
-    if (dragRef.current.active) {
-      const dx = e.clientX - dragRef.current.startX;
-      if (Math.abs(dx) > 6) dragRef.current.moved = true;
-      dragOffsetRef.current = dragRef.current.startOffset - dx / Math.max(260, r.width * 0.30);
-      syncProgress();
-    }
+    const dx = e.clientX - dragRef.current.startX;
+    if (Math.abs(dx) > 6) dragRef.current.moved = true;
+    dragOffsetRef.current = dragRef.current.startOffset - dx / Math.max(260, r.width * 0.30);
+    syncProgress();
   };
 
   const handleStagePointerUp = () => {
@@ -834,9 +921,6 @@ export default function ReserveSection() {
   };
 
   const handleStagePointerLeave = () => {
-    mouseRef.current = { x: 0, y: 0 };
-    rawMouseX.set(0);
-    rawMouseY.set(0);
     hoveredIdxRef.current = -1;
     if (dragRef.current.active) handleStagePointerUp();
   };
@@ -844,6 +928,10 @@ export default function ReserveSection() {
   const openDetailModal = useCallback((prod) => {
     setDetailFormatIdx(prod.defaultFormatIndex || 0);
     setDetailProduct(prod);
+  }, []);
+
+  const closeDetailModal = useCallback(() => {
+    setDetailProduct(null);
   }, []);
 
   const handleJarClick = (idx) => {
@@ -883,6 +971,7 @@ export default function ReserveSection() {
             onPointerDown={handleStagePointerDown}
             onPointerMove={handleStagePointerMove}
             onPointerUp={handleStagePointerUp}
+            onPointerCancel={handleStagePointerUp}
             onPointerLeave={handleStagePointerLeave}
             className={`sticky top-0 h-screen w-full overflow-hidden select-none bg-transparent ${
               isDragging ? 'cursor-grabbing' : 'cursor-grab'
@@ -1047,17 +1136,21 @@ export default function ReserveSection() {
         </section>
       )}
 
-      {/* Real-Format Product Sheet Modal (Pure Vitrine — Swaps Photo Per Real Format!) */}
-      <AnimatePresence>
-        {detailProduct && (
-          <ProductVitrineModal
-            product={detailProduct}
-            formatIdx={detailFormatIdx}
-            onSelectFormat={setDetailFormatIdx}
-            onClose={() => setDetailProduct(null)}
-          />
+      {/* Real-Format Product Sheet Modal (Portal to document.body above Navbar/Bee/Footer + Locked Background!) */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {detailProduct && (
+              <ProductVitrineModal
+                product={detailProduct}
+                formatIdx={detailFormatIdx}
+                onSelectFormat={setDetailFormatIdx}
+                onClose={closeDetailModal}
+              />
+            )}
+          </AnimatePresence>,
+          document.body
         )}
-      </AnimatePresence>
     </>
   );
 }

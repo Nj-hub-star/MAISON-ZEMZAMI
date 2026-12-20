@@ -236,7 +236,7 @@
       border-color: var(--burgundy);
     }
 
-    /* Product Catalogue Grid (All 8 Official Products from PDF pp. 03-11) */
+    /* Product Catalogue Grid (All 9 Official Products from PDF pp. 03-12) */
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -334,7 +334,7 @@
       border-radius: 0 10px 10px 0;
     }
 
-    /* Footer / Contact (PDF Page 12) */
+    /* Footer / Contact (PDF Page 13) */
     .cat-footer {
       background: linear-gradient(180deg, #ef9520 0%, #e48414 100%);
       color: var(--burgundy-dark);
@@ -389,7 +389,7 @@
       </a>
       <div class="top-actions">
         <a href="/" class="btn btn-outline">← Retour au site</a>
-        <button type="button" onclick="window.print()" class="btn btn-primary">Imprimer / PDF</button>
+        <a href="/catalogue/Catalogue_ZEMZAMI_2026.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Télécharger PDF</a>
       </div>
     </div>
   </header>
@@ -443,10 +443,10 @@
     </div>
 
     <div class="filter-bar" id="filterBar">
-      <button class="filter-btn active" data-filter="all">Toute la gamme (8)</button>
+      <button class="filter-btn active" data-filter="all">Toute la gamme (9)</button>
       <button class="filter-btn" data-filter="verre">Pots en verre</button>
-      <button class="filter-btn" data-filter="specialite">Spécialités & Enfants</button>
-      <button class="filter-btn" data-filter="tradition">Boîtes & Thé 4011</button>
+      <button class="filter-btn" data-filter="specialite">Spécialités &amp; Enfants</button>
+      <button class="filter-btn" data-filter="tradition">Boîtes &amp; Thé 4011</button>
     </div>
 
     <div class="grid" id="catalogGrid">
@@ -641,6 +641,30 @@
           <div class="tip"><strong>Préparation :</strong> Rincez le thé à l'eau bouillante, ajoutez la menthe fraîche et laissez infuser 3 à 4 min.</div>
         </div>
       </article>
+
+      <article class="product-card" data-group="specialite">
+        <div class="product-visual">
+          <span class="page-tag">p. 12</span>
+          <img src="/assets/products/hd_9_portion_20g.png" alt="Miel en portion 20 g" />
+        </div>
+        <div class="product-body">
+          <div>
+            <div class="prod-cat">Nouveauté · Portion Individuelle</div>
+            <h3 class="prod-title serif">Miel en portion</h3>
+            <div class="prod-ar" dir="rtl">عسل الأزهار المختلفة</div>
+            <p class="prod-desc">Notre miel toutes fleurs en barquette individuelle : la juste dose, où que vous soyez.</p>
+          </div>
+          <div class="specs">
+            <div><span>Miel</span><strong>Toutes fleurs</strong></div>
+            <div><span>Format</span><strong>Barquette 20 g</strong></div>
+            <div><span>Idéal pour</span><strong>Petit-déjeuner, bureau, voyage</strong></div>
+          </div>
+          <div class="formats">
+            <span class="fmt-chip">Barquette 20 g</span>
+          </div>
+          <div class="tip"><strong>Conseil :</strong> Une portion dans le yaourt, sur une tartine ou dans le thé : prête à emporter partout.</div>
+        </div>
+      </article>
     </div>
   </main>
 
@@ -649,8 +673,9 @@
       <h3 class="serif">Commandes et informations</h3>
       <div dir="rtl" style="color:var(--burgundy);font-weight:700;font-size:15px;">للطلبات والاستفسارات</div>
       <div class="contact-rows">
-        <div class="contact-row"><strong>Site web</strong><span>www.zemzami.com</span></div>
-        <div class="contact-row"><strong>Maison</strong><span>ZEMZAMI · Miel Authentique depuis 1960</span></div>
+        <div class="contact-row"><strong>Téléphone</strong><span><a href="tel:+212661998674" style="color:inherit;text-decoration:none;">06 61 99 86 74</a> · <a href="tel:+212661236973" style="color:inherit;text-decoration:none;">06 61 23 69 73</a></span></div>
+        <div class="contact-row"><strong>E-mail</strong><a href="mailto:foodprocess.zemzami@gmail.com" style="color:inherit;text-decoration:none;">foodprocess.zemzami@gmail.com</a></div>
+        <div class="contact-row"><strong>Instagram</strong><a href="https://www.instagram.com/zemzami.officiel" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">@zemzami.officiel</a></div>
         <div class="contact-row"><strong>Retour</strong><a href="/" style="color:var(--burgundy);font-weight:700;">← Revenir à l'expérience 3D</a></div>
       </div>
     </div>
