@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import {
   AnimatePresence,
   motion,
@@ -9,7 +8,6 @@ import {
   useSpring,
   useTransform
 } from 'framer-motion';
-import { X } from 'lucide-react';
 import { ZEMZAMI_CATALOG_PRODUCTS } from '../data/catalogProducts';
 
 /* ============================================================================
@@ -123,279 +121,6 @@ function ScatteredBotanical3D({ item, dir, idx, mouseX, mouseY }) {
           className="w-full h-auto block object-contain"
           style={{ filter: 'drop-shadow(0 16px 22px rgba(36, 20, 8, 0.16))' }}
         />
-      </motion.div>
-    </motion.div>
-  );
-}
-
-// ============================================================================
-// REAL-FORMAT STUDIO PRODUCT DETAIL MODAL (Pure Vitrine — Zero Order Button!)
-// Rendered via document.body Portal (z-[9999]) with airtight scroll lock!
-// ============================================================================
-function ProductVitrineModal({ product, formatIdx, onSelectFormat, onClose }) {
-  const fmt = product.formats[formatIdx] || product.formats[0];
-  const cardRef = useRef(null);
-
-  // Lock background page scroll completely (Desktop + Mobile + Lenis + Keyboard) while modal is open
-  useEffect(() => {
-    const html = document.documentElement;
-    const body = document.body;
-    const prevHtmlOverflow = html.style.overflow;
-    const prevBodyOverflow = body.style.overflow;
-    const prevHtmlOverscroll = html.style.overscrollBehavior;
-    const prevBodyOverscroll = body.style.overscrollBehavior;
-    const prevHtmlTouchAction = html.style.touchAction;
-    const prevBodyTouchAction = body.style.touchAction;
-    const prevBodyPaddingRight = body.style.paddingRight;
-
-    const scrollbarWidth = Math.max(0, window.innerWidth - html.clientWidth);
-    if (window.__lenis && typeof window.__lenis.stop === 'function') {
-      window.__lenis.stop();
-    }
-
-    html.style.overflow = 'hidden';
-    body.style.overflow = 'hidden';
-    html.style.overscrollBehavior = 'none';
-    body.style.overscrollBehavior = 'none';
-    html.style.touchAction = 'none';
-    body.style.touchAction = 'none';
-    if (scrollbarWidth > 0) {
-      body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
-    let lastTouchY = 0;
-
-    const canCardScrollInDirection = (target, deltaY) => {
-      const card = cardRef.current;
-      if (!card || !(target instanceof Node) || !card.contains(target)) return false;
-      const maxScrollTop = card.scrollHeight - card.clientHeight;
-      if (maxScrollTop <= 1) return false;
-      if (deltaY < 0 && card.scrollTop <= 0) return false;
-      if (deltaY > 0 && card.scrollTop >= maxScrollTop - 1) return false;
-      return true;
-    };
-
-    const onWheel = (e) => {
-      if (!canCardScrollInDirection(e.target, e.deltaY)) {
-        e.preventDefault();
-      }
-    };
-
-    const onTouchStart = (e) => {
-      if (e.touches && e.touches.length > 0) {
-        lastTouchY = e.touches[0].clientY;
-      }
-    };
-
-    const onTouchMove = (e) => {
-      if (!e.touches || e.touches.length === 0) return;
-      const curY = e.touches[0].clientY;
-      const deltaY = lastTouchY - curY;
-      lastTouchY = curY;
-      if (!canCardScrollInDirection(e.target, deltaY)) {
-        e.preventDefault();
-      }
-    };
-
-    const blockedKeys = new Set([
-      'ArrowUp',
-      'ArrowDown',
-      'PageUp',
-      'PageDown',
-      'Home',
-      'End',
-      ' '
-    ]);
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        onClose();
-        return;
-      }
-      if (blockedKeys.has(e.key)) {
-        const card = cardRef.current;
-        const canScroll = card && card.scrollHeight > card.clientHeight + 1;
-        if (!canScroll) {
-          e.preventDefault();
-        }
-      }
-    };
-
-    window.addEventListener('wheel', onWheel, { passive: false, capture: true });
-    window.addEventListener('touchstart', onTouchStart, { passive: true, capture: true });
-    window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
-    window.addEventListener('keydown', onKeyDown, { capture: true });
-
-    return () => {
-      window.removeEventListener('wheel', onWheel, { capture: true });
-      window.removeEventListener('touchstart', onTouchStart, { capture: true });
-      window.removeEventListener('touchmove', onTouchMove, { capture: true });
-      window.removeEventListener('keydown', onKeyDown, { capture: true });
-
-      html.style.overflow = prevHtmlOverflow;
-      body.style.overflow = prevBodyOverflow;
-      html.style.overscrollBehavior = prevHtmlOverscroll;
-      body.style.overscrollBehavior = prevBodyOverscroll;
-      html.style.touchAction = prevHtmlTouchAction;
-      body.style.touchAction = prevBodyTouchAction;
-      body.style.paddingRight = prevBodyPaddingRight;
-
-      if (window.__lenis && typeof window.__lenis.start === 'function') {
-        window.__lenis.start();
-      }
-    };
-  }, [onClose]);
-
-  // True visual height calibrated per real format (e.g. 125g looks authentically petite next to 900g!)
-  const maxDisplayPx = 285;
-  const imgHeightPx = Math.round(maxDisplayPx * (fmt.relH || 1));
-
-  return (
-    <motion.div
-      data-lenis-prevent
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={onClose}
-      className="fixed inset-0 z-[9999] bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-6 overflow-hidden overscroll-none touch-none"
-    >
-      <motion.div
-        ref={cardRef}
-        data-lenis-prevent
-        initial={{ opacity: 0, y: 32, scale: 0.96 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 20, scale: 0.97 }}
-        transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          backgroundColor: product.theme.bg,
-          backgroundImage: `
-            radial-gradient(circle 340px at 26% 50%, ${product.theme.spotlight} 0%, transparent 72%),
-            linear-gradient(158deg, rgba(255,255,255,0.48) 0%, ${product.theme.bgBottom} 100%)
-          `
-        }}
-        className="relative w-full max-w-3xl max-h-[90svh] overflow-y-auto overscroll-contain touch-pan-y rounded-[28px] sm:rounded-[34px] border border-white/85 shadow-2xl p-5 sm:p-9 my-auto"
-      >
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Fermer"
-          style={{ borderColor: `${product.theme.ink}35`, color: product.theme.ink }}
-          className="absolute top-4 right-4 sm:top-5 sm:right-5 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full border bg-white/85 hover:bg-white flex items-center justify-center transition-colors cursor-pointer"
-        >
-          <X className="w-4 h-4" />
-        </button>
-
-        <div className="grid grid-cols-1 md:grid-cols-[275px_1fr] gap-6 sm:gap-9 items-center">
-          {/* LEFT: Authentic Per-Format Studio Photograph (steady/tabet — zero mouse wobble!) */}
-          <div className="relative flex flex-col items-center justify-end min-h-[260px] sm:min-h-[320px] pt-4 pb-2">
-            {product.modalBotanical && (
-              <img
-                src={product.modalBotanical}
-                alt=""
-                aria-hidden="true"
-                className="absolute bottom-14 left-0 w-24 sm:w-32 h-auto object-contain opacity-85 pointer-events-none select-none -rotate-12 z-0"
-                style={{ filter: 'drop-shadow(0 14px 18px rgba(38, 18, 6, 0.16))' }}
-              />
-            )}
-
-            <div className="relative z-10 h-[250px] sm:h-[290px] w-full flex items-end justify-center">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={`${product.id}-${fmt.weight}-${fmt.container}`}
-                  initial={{ opacity: 0, y: 14, scale: 0.92 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: -10, scale: 0.94 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                  className="flex items-end justify-center"
-                >
-                  <img
-                    src={fmt.image}
-                    alt={`${product.name} — ${fmt.weight} (${fmt.container})`}
-                    draggable={false}
-                    style={{
-                      height: `${imgHeightPx}px`,
-                      maxHeight: '285px',
-                      filter:
-                        'drop-shadow(0 26px 28px rgba(48, 20, 6, 0.26)) drop-shadow(0 6px 10px rgba(48, 20, 6, 0.14))'
-                    }}
-                    className="w-auto max-w-[235px] object-contain select-none"
-                  />
-                </motion.div>
-              </AnimatePresence>
-            </div>
-
-            {/* Grounded dynamic studio pedestal shadow */}
-            <div
-              className="w-36 h-4 rounded-full blur-md mt-1 pointer-events-none opacity-40"
-              style={{
-                background: 'radial-gradient(ellipse at center, rgba(45,18,6,0.68) 0%, transparent 76%)'
-              }}
-            />
-
-            {/* Active packaging badge directly beneath photo */}
-            <span
-              style={{ color: product.theme.ink }}
-              className="relative z-10 mt-2.5 px-2 text-[11px] font-bold uppercase tracking-[0.14em] opacity-75 text-center whitespace-nowrap"
-            >
-              {fmt.container} &bull; {fmt.weight.replace(' · PET', '')}
-            </span>
-          </div>
-
-          {/* RIGHT: Ultra-Minimalist Product Information (Title + Arabic + Short Description + Format Pills ONLY!) */}
-          <div className="space-y-5">
-            <div>
-              <h3
-                style={{ fontFamily: 'var(--font-editorial)', color: product.theme.ink }}
-                className="text-3xl sm:text-[2.6rem] font-semibold leading-[1.08] tracking-tight"
-              >
-                {product.name}
-              </h3>
-              <span
-                dir="rtl"
-                style={{ color: product.theme.accent }}
-                className="block text-lg sm:text-xl font-bold mt-1"
-              >
-                {product.arabic}
-              </span>
-            </div>
-
-            <p className="text-[14.5px] sm:text-[15.5px] text-stone-700 leading-[1.75] max-w-md">
-              {product.description}
-            </p>
-
-            {/* Clean Available Formats Switcher (swaps left photo to exact real container!) */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-1">
-              {product.formats.map((f, i) => {
-                const selected = i === formatIdx;
-                return (
-                  <button
-                    key={`${product.id}-${f.weight}-${f.container}`}
-                    type="button"
-                    onClick={() => onSelectFormat(i)}
-                    style={
-                      selected
-                        ? {
-                            backgroundColor: product.theme.ink,
-                            color: '#fff',
-                            borderColor: product.theme.ink
-                          }
-                        : {
-                            color: product.theme.ink,
-                            borderColor: `${product.theme.ink}30`
-                          }
-                    }
-                    className={`px-4 py-2 rounded-full text-xs sm:text-[13px] font-bold border transition-all cursor-pointer ${
-                      selected ? 'shadow-md scale-[1.03]' : 'bg-white/80 hover:bg-white'
-                    }`}
-                  >
-                    {f.weight}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </div>
       </motion.div>
     </motion.div>
   );
@@ -670,7 +395,7 @@ function MobileTabletShowcase({ products, activeIdx, direction, onSelectIdx, onO
 // ============================================================================
 // MAIN RESPONSIVE RESERVE SECTION (Desktop Sticky Curved Stream + Mobile Swipe)
 // ============================================================================
-export default function ReserveSection() {
+export default function ReserveSection({ onOpenProduct }) {
   const products = ZEMZAMI_CATALOG_PRODUCTS;
   const N = products.length;
   const isDesktop = useIsDesktop();
@@ -689,8 +414,6 @@ export default function ReserveSection() {
 
   const [[activeIdx, direction], setSlide] = useState([0, 1]);
   const [isDragging, setIsDragging] = useState(false);
-  const [detailProduct, setDetailProduct] = useState(null);
-  const [detailFormatIdx, setDetailFormatIdx] = useState(0);
 
   const rawMouseX = useMotionValue(0);
   const rawMouseY = useMotionValue(0);
@@ -752,10 +475,6 @@ export default function ReserveSection() {
 
   useEffect(() => {
     const onKey = (e) => {
-      if (detailProduct) {
-        if (e.key === 'Escape') setDetailProduct(null);
-        return;
-      }
       if (!isDesktop) return;
       const el = sectionRef.current;
       if (!el) return;
@@ -766,7 +485,7 @@ export default function ReserveSection() {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [detailProduct, isDesktop, stepBy]);
+  }, [isDesktop, stepBy]);
 
   // ==========================================================================
   // DESKTOP LOCKED 60FPS SOLID WHOLE-JAR CURVED STREAM (ZERO LABEL SHIFTING!)
@@ -890,7 +609,6 @@ export default function ReserveSection() {
   const dragRef = useRef({ active: false, startX: 0, startOffset: 0, moved: false });
 
   const handleStagePointerDown = (e) => {
-    if (detailProduct) return;
     dragRef.current = {
       active: true,
       startX: e.clientX,
@@ -901,7 +619,7 @@ export default function ReserveSection() {
   };
 
   const handleStagePointerMove = (e) => {
-    if (detailProduct || !dragRef.current.active) return;
+    if (!dragRef.current.active) return;
     const r = e.currentTarget.getBoundingClientRect();
     const dx = e.clientX - dragRef.current.startX;
     if (Math.abs(dx) > 6) dragRef.current.moved = true;
@@ -925,14 +643,12 @@ export default function ReserveSection() {
     if (dragRef.current.active) handleStagePointerUp();
   };
 
-  const openDetailModal = useCallback((prod) => {
-    setDetailFormatIdx(prod.defaultFormatIndex || 0);
-    setDetailProduct(prod);
-  }, []);
-
-  const closeDetailModal = useCallback(() => {
-    setDetailProduct(null);
-  }, []);
+  const openDetailModal = useCallback(
+    (prod) => {
+      if (onOpenProduct) onOpenProduct(prod);
+    },
+    [onOpenProduct]
+  );
 
   const handleJarClick = (idx) => {
     if (dragRef.current.moved) return;
@@ -1135,22 +851,6 @@ export default function ReserveSection() {
           </div>
         </section>
       )}
-
-      {/* Real-Format Product Sheet Modal (Portal to document.body above Navbar/Bee/Footer + Locked Background!) */}
-      {typeof document !== 'undefined' &&
-        createPortal(
-          <AnimatePresence>
-            {detailProduct && (
-              <ProductVitrineModal
-                product={detailProduct}
-                formatIdx={detailFormatIdx}
-                onSelectFormat={setDetailFormatIdx}
-                onClose={closeDetailModal}
-              />
-            )}
-          </AnimatePresence>,
-          document.body
-        )}
     </>
   );
 }

@@ -30,7 +30,7 @@ const MOBILE_LINEUP_JARS = [
   { id: 'portion-20g', url: '/assets/products/hd_9_portion_20g.png', alt: 'Miel Toutes Fleurs Portion 20g Zemzami', h: 'h-[58px]' }
 ];
 
-function MobileInfiniteLineupStrip() {
+function MobileInfiniteLineupStrip({ onOpenProduct }) {
   const scrollerRef = useRef(null);
   const itemRefs = useRef([]);
   const wrapTimerRef = useRef(0);
@@ -89,12 +89,16 @@ function MobileInfiniteLineupStrip() {
         style={{ WebkitOverflowScrolling: 'touch' }}
       >
         {loopedJars.map((jar, idx) => (
-          <div
+          <button
             key={`${jar.id}-${idx}`}
+            type="button"
+            onClick={() => onOpenProduct && onOpenProduct(jar.id)}
+            aria-label={jar.alt}
             ref={(el) => {
               itemRefs.current[idx] = el;
             }}
-            className="snap-center shrink-0 flex flex-col items-center justify-end"
+            className="snap-center shrink-0 flex flex-col items-center justify-end bg-transparent border-0 p-0 cursor-pointer focus:outline-none"
+            style={{ WebkitTapHighlightColor: 'transparent' }}
           >
             <img
               src={jar.url}
@@ -112,12 +116,9 @@ function MobileInfiniteLineupStrip() {
                   'radial-gradient(ellipse at center, rgba(62, 32, 8, 0.62) 0%, rgba(92, 48, 12, 0) 75%)'
               }}
             />
-          </div>
+          </button>
         ))}
       </div>
-      <p className="text-center text-[11px] font-medium tracking-wide text-stone-400 -mt-2">
-        ← Glissez pour découvrir toute la gamme →
-      </p>
     </div>
   );
 }
@@ -143,7 +144,7 @@ const CATALOG_VALUES = [
   }
 ];
 
-export default function ZemzamiLineupSection() {
+export default function ZemzamiLineupSection({ onOpenProduct }) {
   const sectionRef = useRef(null);
   const isDesktopMd = useIsDesktopMd();
   const { scrollYProgress } = useScroll({
@@ -301,11 +302,11 @@ export default function ZemzamiLineupSection() {
         {isDesktopMd ? (
           /* Desktop & Tablet (>=768px): Full 9-product panoramic 3D stage */
           <div className="relative w-full h-[440px] lg:h-[510px]">
-            <ZemzamiLineup3D />
+            <ZemzamiLineup3D onSelectProduct={onOpenProduct} />
           </div>
         ) : (
           /* Mobile (<768px): Infinite looping swipeable lineup with equalized same-format jar heights */
-          <MobileInfiniteLineupStrip />
+          <MobileInfiniteLineupStrip onOpenProduct={onOpenProduct} />
         )}
       </motion.div>
     </section>

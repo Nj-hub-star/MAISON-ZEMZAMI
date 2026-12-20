@@ -208,8 +208,10 @@ const STUDIO_PRODUCT_SPECS = [
   }
 ];
 
-export default function ZemzamiLineup3D() {
+export default function ZemzamiLineup3D({ onSelectProduct }) {
   const canvasRef = useRef(null);
+  const onSelectProductRef = useRef(onSelectProduct);
+  onSelectProductRef.current = onSelectProduct;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -496,6 +498,13 @@ export default function ZemzamiLineup3D() {
       requestRender();
     };
 
+    const onCanvasClick = (e) => {
+      const hit = getHitProductId(e.clientX, e.clientY);
+      if (hit && onSelectProductRef.current) {
+        onSelectProductRef.current(hit);
+      }
+    };
+
     const onResize = () => {
       const r = canvas.getBoundingClientRect();
       const w = Math.max(280, r.width);
@@ -507,6 +516,7 @@ export default function ZemzamiLineup3D() {
 
     canvas.addEventListener('pointermove', onCanvasPointerMove, { passive: true });
     canvas.addEventListener('pointerleave', onCanvasPointerLeave, { passive: true });
+    canvas.addEventListener('click', onCanvasClick);
     window.addEventListener('resize', onResize);
 
     const ro = new ResizeObserver(onResize);
@@ -527,6 +537,7 @@ export default function ZemzamiLineup3D() {
       ro.disconnect();
       canvas.removeEventListener('pointermove', onCanvasPointerMove);
       canvas.removeEventListener('pointerleave', onCanvasPointerLeave);
+      canvas.removeEventListener('click', onCanvasClick);
       window.removeEventListener('resize', onResize);
       disposables.forEach((res) => {
         if (res && typeof res.dispose === 'function') res.dispose();
