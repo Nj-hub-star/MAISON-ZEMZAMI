@@ -109,7 +109,7 @@ function createReflectionMaterial(tex) {
 const STUDIO_PRODUCT_SPECS = [
   {
     id: 'tea-4011',
-    url: '/assets/products/hd_1_4011.png',
+    url: '/assets/products/hd_1_4011.webp',
     shape: 'boxes',
     aspect: 618 / 560,
     height: 1.52,
@@ -120,7 +120,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'petit-abi',
-    url: '/assets/products/hd_2_petit_abi.png',
+    url: '/assets/products/hd_2_petit_abi.webp',
     shape: 'bottle',
     aspect: 326 / 545,
     height: 1.86,
@@ -131,7 +131,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'oranger',
-    url: '/assets/products/hd_3_oranger.png',
+    url: '/assets/products/hd_3_oranger.webp',
     shape: 'jar',
     aspect: 305 / 555,
     height: 2.24,
@@ -142,7 +142,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'toutes-fleurs',
-    url: '/assets/products/hd_4_toutes_fleurs.png',
+    url: '/assets/products/hd_4_toutes_fleurs.webp',
     shape: 'jar',
     aspect: 380 / 688,
     height: 2.66,
@@ -153,7 +153,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'thym',
-    url: '/assets/products/hd_5_thym.png',
+    url: '/assets/products/hd_5_thym.webp',
     shape: 'jar',
     aspect: 341 / 598,
     height: 2.24,
@@ -164,7 +164,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'eucalyptus',
-    url: '/assets/products/hd_6_eucalyptus.png',
+    url: '/assets/products/hd_6_eucalyptus.webp',
     shape: 'jar',
     aspect: 336 / 592,
     height: 2.24,
@@ -175,7 +175,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'gingembre',
-    url: '/assets/products/hd_7_gingembre.png',
+    url: '/assets/products/hd_7_gingembre.webp',
     shape: 'hex',
     aspect: 345 / 463,
     height: 1.68,
@@ -186,7 +186,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'toutes-fleurs-tin',
-    url: '/assets/products/hd_8_tin.png',
+    url: '/assets/products/hd_8_tin.webp',
     shape: 'tin',
     aspect: 0.77,
     height: 1.88,
@@ -197,7 +197,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'portion-20g',
-    url: '/assets/products/hd_9_portion_20g.png',
+    url: '/assets/products/hd_9_portion_20g.webp',
     shape: 'portion',
     aspect: 640 / 386,
     height: 0.56,

@@ -46,8 +46,8 @@ export default function Navbar() {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-[#fffdf7]/88 backdrop-blur-2xl border-b border-amber-200/50 shadow-[0_10px_34px_rgba(74,20,20,0.06)] py-2.5'
-          : 'bg-gradient-to-b from-[#fffdf7]/78 via-[#fffdf7]/30 to-transparent py-4 sm:py-5'
+          ? 'bg-[#fcf9f2]/92 backdrop-blur-xl border-b border-amber-300/35 shadow-[0_10px_30px_rgba(58,12,16,0.06)] py-2.5'
+          : 'bg-gradient-to-b from-[#fcf9f2]/82 via-[#fcf9f2]/32 to-transparent py-4 sm:py-5'
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-10 lg:px-12 flex items-center justify-between gap-4">
@@ -100,7 +100,7 @@ export default function Navbar() {
             href="/catalogue/Catalogue_ZEMZAMI_2026.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-gradient-to-r from-[#5a1616] to-[#7c2019] hover:from-[#431010] hover:to-[#631814] text-white transition-all shadow-[0_8px_22px_rgba(90,22,22,0.24)] hover:-translate-y-0.5 whitespace-nowrap"
+            className="inline-flex items-center gap-1.5 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full text-xs sm:text-[13px] font-semibold bg-gradient-to-r from-[#4b0f14] to-[#6e171f] hover:from-[#380a0e] hover:to-[#581218] text-white transition-all shadow-[0_8px_22px_rgba(75,15,20,0.26)] hover:-translate-y-0.5 whitespace-nowrap"
           >
             <span>Catalogue</span>
             <ArrowUpRight className="w-3.5 h-3.5 text-amber-300" />

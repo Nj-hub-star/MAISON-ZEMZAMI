@@ -8,7 +8,7 @@
 }
 
 html {
-  background-color: #fffdf7;
+  background-color: #fcf9f2;
 }
 
 body {
@@ -27,11 +27,11 @@ body {
 }
 
 .hero-golden-stage {
-  background-color: #f6cf65;
+  background-color: #f3c458;
   background-image:
-    linear-gradient(100deg, rgba(255, 250, 232, 0.68) 0%, rgba(255, 242, 202, 0.40) 40%, rgba(254, 228, 162, 0.10) 62%, rgba(254, 228, 162, 0.0) 78%),
-    linear-gradient(180deg, rgba(255, 252, 240, 0.36) 0%, rgba(255, 252, 240, 0.0) 24%, rgba(255, 253, 247, 0.45) 86%, #fffdf7 100%),
-    url('/assets/hero_meadow_bg.jpg');
+    linear-gradient(104deg, rgba(252, 247, 234, 0.86) 0%, rgba(252, 241, 212, 0.56) 42%, rgba(246, 214, 140, 0.14) 64%, rgba(246, 214, 140, 0) 80%),
+    linear-gradient(180deg, rgba(252, 249, 242, 0.34) 0%, rgba(252, 249, 242, 0) 24%, rgba(252, 249, 242, 0.55) 86%, #fcf9f2 100%),
+    url('/assets/hero_meadow_bg.webp');
   background-size: cover;
   background-position: center 78%;
   background-repeat: no-repeat;
@@ -83,8 +83,40 @@ body {
   animation-play-state: paused;
 }
 
+@keyframes reserveMoteFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.16);
+    opacity: 0.85;
+  }
+}
+
+@keyframes reserveBotanicalFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, var(--float-y, -6px), 0);
+  }
+}
+
+.reserve-mote-float {
+  animation: reserveMoteFloat var(--mote-dur, 6s) ease-in-out var(--mote-delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.reserve-botanical-float {
+  animation: reserveBotanicalFloat var(--float-dur, 5.4s) ease-in-out var(--float-delay, 0s) infinite;
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .partner-marquee-track {
+  .partner-marquee-track,
+  .reserve-mote-float,
+  .reserve-botanical-float {
     animation: none;
   }
 }

@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import OrangeBlossom3D from './OrangeBlossom3D';
 
 function smoothstep(edge0, edge1, x) {
@@ -104,62 +103,42 @@ export default function OrangerBloomSection() {
             </div>
 
             <div className="w-[50%] sm:w-[52%] pr-5 sm:pr-10 pl-1 sm:pl-4">
-              <motion.h2
-                initial={{ opacity: 0, x: 16 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              <h2
                 style={{ fontFamily: 'var(--font-editorial)' }}
-                className="text-[2rem] sm:text-[2.9rem] font-semibold text-[#3f1112] leading-[1.06] tracking-tight"
+                className="text-[2rem] sm:text-[2.9rem] font-semibold text-[#3a0b10] leading-[1.06] tracking-tight"
               >
                 Un goût vrai, qui traverse{' '}
-                <span className="italic text-[#7c2019]">les générations</span>
-              </motion.h2>
+                <span className="italic text-[#8a1f22]">les générations</span>
+              </h2>
             </div>
           </div>
 
           <div className="px-6 sm:px-10 max-w-2xl mx-auto">
-            <div className="space-y-4 text-stone-600 text-[15px] sm:text-base leading-[1.82]">
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: 0.06, ease: [0.22, 1, 0.36, 1] }}
-              >
+            <div className="space-y-4 text-[#4a3d35] text-[15px] sm:text-base leading-[1.82]">
+              <p>
                 Il y a des saveurs qui ressemblent à la maison. Le parfum du pain chaud le matin, un
                 verre de thé partagé en famille, et cette douceur familière qui réunit petits et
                 grands autour de la même table.
-              </motion.p>
+              </p>
 
-              <motion.p
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.25 }}
-                transition={{ duration: 0.5, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              >
+              <p>
                 Depuis plus de soixante ans,{' '}
-                <strong className="font-semibold text-[#4a1414]">ZEMZAMI</strong> prend soin de
+                <strong className="font-semibold text-[#4a0e14]">ZEMZAMI</strong> prend soin de
                 cette confiance avec simplicité et sincérité. De génération en génération, nous
                 choisissons le meilleur de la nature marocaine pour vous offrir un miel pur,
                 authentique et fidèle au goût d&apos;hier comme d&apos;aujourd&apos;hui.
-              </motion.p>
+              </p>
             </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.6, delay: 0.22 }}
-              className="mt-7 pt-5 border-t border-amber-200/80 flex items-center gap-4"
-            >
-              <span dir="rtl" className="text-2xl font-bold text-[#6b1d1d] leading-none">
+            <div className="mt-7 pt-5 border-t border-amber-300/60 flex items-center gap-4">
+              <span dir="rtl" className="text-2xl font-bold text-[#6e161d] leading-none">
                 الزمزامي
               </span>
-              <span className="h-5 w-px bg-amber-300" />
-              <span className="text-xs sm:text-[13px] font-medium text-stone-500">
+              <span className="h-5 w-px bg-amber-400/70" />
+              <span className="text-xs sm:text-[13px] font-medium text-[#68574c]">
                 La confiance des familles marocaines depuis 1960.
               </span>
-            </motion.div>
+            </div>
           </div>
         </div>
       ) : (
@@ -185,59 +164,39 @@ export default function OrangerBloomSection() {
           <div className="max-w-7xl mx-auto px-12 w-full relative z-20">
             <div className="grid grid-cols-12 items-center">
               <div className="col-start-6 col-span-7 xl:col-start-7 xl:col-span-6 max-w-xl">
-                <motion.h2
-                  initial={{ opacity: 0, y: 28 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.35 }}
-                  transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+                <h2
                   style={{ fontFamily: 'var(--font-editorial)' }}
-                  className="text-5xl lg:text-[3.4rem] font-semibold text-[#3f1112] leading-[1.08] tracking-tight mb-6"
+                  className="text-5xl lg:text-[3.4rem] font-semibold text-[#3a0b10] leading-[1.08] tracking-tight mb-6"
                 >
                   Un goût vrai, qui traverse{' '}
-                  <span className="italic text-[#7c2019]">les générations</span>
-                </motion.h2>
+                  <span className="italic text-[#8a1f22]">les générations</span>
+                </h2>
 
-                <div className="space-y-4 text-stone-600 text-[16.5px] leading-[1.85] font-normal">
-                  <motion.p
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.55, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                <div className="space-y-4 text-[#4a3d35] text-[16.5px] leading-[1.85] font-normal">
+                  <p>
                     Il y a des saveurs qui ressemblent à la maison. Le parfum du pain chaud le
                     matin, un verre de thé partagé en famille, et cette douceur familière qui réunit
                     petits et grands autour de la même table.
-                  </motion.p>
+                  </p>
 
-                  <motion.p
-                    initial={{ opacity: 0, y: 22 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.55, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-                  >
+                  <p>
                     Depuis plus de soixante ans,{' '}
-                    <strong className="font-semibold text-[#4a1414]">ZEMZAMI</strong> prend soin de
+                    <strong className="font-semibold text-[#4a0e14]">ZEMZAMI</strong> prend soin de
                     cette confiance avec simplicité et sincérité. De génération en génération, nous
                     choisissons le meilleur de la nature marocaine pour vous offrir un miel pur,
                     authentique et fidèle au goût d&apos;hier comme d&apos;aujourd&apos;hui.
-                  </motion.p>
+                  </p>
                 </div>
 
-                <motion.div
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.5, delay: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                  className="mt-8 pt-6 border-t border-amber-200/80 flex items-center gap-4"
-                >
-                  <span dir="rtl" className="text-2xl font-bold text-[#6b1d1d] leading-none">
+                <div className="mt-8 pt-6 border-t border-amber-300/60 flex items-center gap-4">
+                  <span dir="rtl" className="text-2xl font-bold text-[#6e161d] leading-none">
                     الزمزامي
                   </span>
-                  <span className="h-5 w-px bg-amber-300" />
-                  <span className="text-[13px] font-medium text-stone-500">
+                  <span className="h-5 w-px bg-amber-400/70" />
+                  <span className="text-[13px] font-medium text-[#68574c]">
                     La confiance des familles marocaines depuis 1960.
                   </span>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>

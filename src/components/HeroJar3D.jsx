@@ -89,7 +89,7 @@ export default function HeroJar3D() {
       powerPreference: 'high-performance'
     });
     renderer.setSize(initW, initH, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
 
@@ -157,7 +157,7 @@ export default function HeroJar3D() {
 
     // Load pristine natural cutout (NO animated dripping effects anywhere!)
     const loader = new THREE.TextureLoader();
-    loader.load('/assets/zemzami_3d_cutout.png', (tex) => {
+    loader.load('/assets/zemzami_3d_cutout.webp', (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
       track(tex);

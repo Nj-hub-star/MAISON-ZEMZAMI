@@ -369,10 +369,10 @@ export default function OrangeBlossom3D({ bloomProgress = 0, bloomProgressRef, o
       return t;
     };
 
-    const branchTex = loadTex('/assets/oranger_real_branch.png');
-    const petalTex = loadTex('/assets/oranger_real_petal.png');
-    const stamenTex = loadTex('/assets/oranger_real_stamens.png');
-    const leafTex = loadTex('/assets/oranger_leaf_macro.jpg');
+    const branchTex = loadTex('/assets/oranger_real_branch.webp');
+    const petalTex = loadTex('/assets/oranger_real_petal.webp');
+    const stamenTex = loadTex('/assets/oranger_real_stamens.webp');
+    const leafTex = loadTex('/assets/oranger_leaf_macro.webp');
     const dropShadowTex = track(createSoftShadowTexture());
 
     const planeH = 4.55;

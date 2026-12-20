@@ -19,15 +19,15 @@ function useIsDesktopMd() {
 
 // Equalized mobile lineup heights: all 4 identical-format glass jars match at exact h-[224px]!
 const MOBILE_LINEUP_JARS = [
-  { id: 'toutes-fleurs', url: '/assets/products/hd_4_toutes_fleurs.png', alt: 'Miel Toutes Fleurs Zemzami', h: 'h-[224px]' },
-  { id: 'oranger', url: '/assets/products/hd_3_oranger.png', alt: "Miel d'Oranger Zemzami", h: 'h-[224px]' },
-  { id: 'thym', url: '/assets/products/hd_5_thym.png', alt: 'Miel de Thym Zemzami', h: 'h-[224px]' },
-  { id: 'eucalyptus', url: '/assets/products/hd_6_eucalyptus.png', alt: "Miel d'Eucalyptus Zemzami", h: 'h-[224px]' },
-  { id: 'gingembre', url: '/assets/products/hd_7_gingembre.png', alt: 'Miel au Gingembre Zemzami', h: 'h-[178px]' },
-  { id: 'petit-abi', url: '/assets/products/hd_2_petit_abi.png', alt: 'Miel Petit Abi Zemzami', h: 'h-[196px]' },
-  { id: 'toutes-fleurs-tin', url: '/assets/products/hd_8_tin.png', alt: 'Miel Boîte Collector Zemzami', h: 'h-[196px]' },
-  { id: 'tea-4011', url: '/assets/products/hd_1_4011.png', alt: 'Thé Vert 4011 Zemzami', h: 'h-[168px]' },
-  { id: 'portion-20g', url: '/assets/products/hd_9_portion_20g.png', alt: 'Miel Toutes Fleurs Portion 20g Zemzami', h: 'h-[58px]' }
+  { id: 'toutes-fleurs', url: '/assets/products/hd_4_toutes_fleurs.webp', alt: 'Miel Toutes Fleurs Zemzami', h: 'h-[224px]' },
+  { id: 'oranger', url: '/assets/products/hd_3_oranger.webp', alt: "Miel d'Oranger Zemzami", h: 'h-[224px]' },
+  { id: 'thym', url: '/assets/products/hd_5_thym.webp', alt: 'Miel de Thym Zemzami', h: 'h-[224px]' },
+  { id: 'eucalyptus', url: '/assets/products/hd_6_eucalyptus.webp', alt: "Miel d'Eucalyptus Zemzami", h: 'h-[224px]' },
+  { id: 'gingembre', url: '/assets/products/hd_7_gingembre.webp', alt: 'Miel au Gingembre Zemzami', h: 'h-[178px]' },
+  { id: 'petit-abi', url: '/assets/products/hd_2_petit_abi.webp', alt: 'Miel Petit Abi Zemzami', h: 'h-[196px]' },
+  { id: 'toutes-fleurs-tin', url: '/assets/products/hd_8_tin.webp', alt: 'Miel Boîte Collector Zemzami', h: 'h-[196px]' },
+  { id: 'tea-4011', url: '/assets/products/hd_1_4011.webp', alt: 'Thé Vert 4011 Zemzami', h: 'h-[168px]' },
+  { id: 'portion-20g', url: '/assets/products/hd_9_portion_20g.webp', alt: 'Miel Toutes Fleurs Portion 20g Zemzami', h: 'h-[58px]' }
 ];
 
 function MobileInfiniteLineupStrip({ onOpenProduct }) {
@@ -110,10 +110,10 @@ function MobileInfiniteLineupStrip({ onOpenProduct }) {
             />
             <div
               aria-hidden="true"
-              className="w-24 h-3 -mt-1.5 rounded-full blur-md opacity-40"
+              className="w-24 h-3.5 -mt-1.5 rounded-full opacity-40"
               style={{
                 background:
-                  'radial-gradient(ellipse at center, rgba(62, 32, 8, 0.62) 0%, rgba(92, 48, 12, 0) 75%)'
+                  'radial-gradient(ellipse at center, rgba(62, 32, 8, 0.56) 0%, rgba(92, 48, 12, 0) 74%)'
               }}
             />
           </button>
@@ -128,19 +128,19 @@ const CATALOG_VALUES = [
     id: 'selection',
     label: 'Sélectionné avec soin depuis 1960',
     icon: Leaf,
-    badgeBg: 'bg-amber-400 text-[#5c1916]'
+    badgeBg: 'bg-gradient-to-br from-[#eab034] to-[#c97e0a] text-[#3a0c0e]'
   },
   {
     id: 'sanitaire',
     label: 'Conditionné sous autorisation sanitaire',
     icon: ShieldCheck,
-    badgeBg: 'bg-[#6b1d1d] text-amber-100'
+    badgeBg: 'bg-gradient-to-br from-[#68161c] to-[#420c10] text-amber-100'
   },
   {
     id: 'authentique',
     label: '100 % pur, naturel et authentique',
     icon: Sparkles,
-    badgeBg: 'bg-amber-400 text-[#5c1916]'
+    badgeBg: 'bg-gradient-to-br from-[#eab034] to-[#c97e0a] text-[#3a0c0e]'
   }
 ];
 
@@ -172,133 +172,94 @@ export default function ZemzamiLineupSection({ onOpenProduct }) {
         className="hidden md:block absolute -left-8 lg:-left-6 xl:left-2 top-2 lg:top-4 z-10 pointer-events-none select-none w-[178px] lg:w-[218px] xl:w-[248px]"
       >
         <div className="relative">
-          <motion.img
-            initial={{ opacity: 0, scale: 0.92, x: -18 }}
-            whileInView={{ opacity: 1, scale: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-            src="/assets/orange_cluster_luxury.png"
+          <img
+            src="/assets/orange_cluster_luxury.webp"
             alt="Oranges marocaines et fleurs d'oranger 3D"
             loading="lazy"
             decoding="async"
             draggable={false}
             className="relative z-10 w-full h-auto object-contain"
           />
-          {/* Subtle realistic ambient contact shadow hugging ONLY the underside of the fruit — ZERO fake white skirt */}
           <div
-            className="mx-auto -mt-3 w-[74%] h-4 rounded-full blur-md opacity-30"
+            className="mx-auto -mt-3 w-[74%] h-4 rounded-full opacity-30"
             style={{
               background:
-                'radial-gradient(ellipse at center, rgba(64, 28, 6, 0.72) 0%, rgba(92, 46, 12, 0.22) 52%, transparent 80%)'
+                'radial-gradient(ellipse at center, rgba(64, 28, 6, 0.65) 0%, rgba(92, 46, 12, 0.18) 52%, transparent 78%)'
             }}
           />
         </div>
       </motion.div>
 
-      {/* Progressive Scroll-Reveal 3-Column Heritage Story (empties -> fills piece by piece!) */}
+      {/* Instant-Render 3-Column Heritage Story (ZERO blank opacity:0 scroll traps!) */}
       <div className="max-w-6xl mx-auto px-6 sm:px-12 relative z-10 mb-10 sm:mb-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
           {/* Left Column */}
           <div className="lg:col-span-5 text-center lg:text-left space-y-3.5 lg:pl-14 xl:pl-16">
-            <motion.h2
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            <h2
               style={{ fontFamily: 'var(--font-editorial)' }}
-              className="text-3xl sm:text-[2.6rem] font-semibold text-[#4a1414] leading-[1.12] tracking-tight"
+              className="text-3xl sm:text-[2.65rem] font-semibold text-[#3f0c11] leading-[1.12] tracking-tight"
             >
               Plus qu&apos;un miel, une tradition de famille
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.3 }}
-              transition={{ duration: 0.55, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-              className="text-stone-600 text-sm sm:text-[15px] leading-relaxed max-w-md mx-auto lg:mx-0"
-            >
+            </h2>
+            <p className="text-[#4a3d35] text-sm sm:text-[15px] leading-relaxed max-w-md mx-auto lg:mx-0">
               Depuis plus de 60 ans, Zemzami accompagne chaque moment de la journée, du
               petit-déjeuner en famille au thé à la menthe, avec un miel vrai et généreux.
-            </motion.p>
+            </p>
           </div>
 
-          {/* Center Column: ARCHITECTURAL 3D HONEYCOMB SQUARE — Pure sculptural depth, ZERO artificial glow halo! */}
+          {/* Center Column: ARCHITECTURAL 3D HONEYCOMB SQUARE */}
           <motion.div
             style={{ y: combY, rotateY: combRotY, rotateX: combRotX, transformPerspective: 900 }}
-            initial={{ opacity: 0, scale: 0.92, y: 24 }}
-            whileInView={{ opacity: 1, scale: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-3 flex items-center justify-center"
           >
             <div className="relative w-[205px] sm:w-[232px] lg:w-[252px] select-none pointer-events-none">
               <img
-                src="/assets/honeycomb_luxury.png"
+                src="/assets/honeycomb_luxury.webp"
                 alt="Carré de rayon de miel doré 3D Zemzami"
                 loading="lazy"
                 decoding="async"
                 draggable={false}
                 className="relative z-10 w-full h-auto object-contain"
               />
-              {/* Crisp natural grounded 3D shadow directly beneath the cube's lower apex — zero edge glow! */}
               <div
                 aria-hidden="true"
-                className="mx-auto -mt-2 w-[62%] h-4 rounded-full blur-md opacity-32"
+                className="mx-auto -mt-2 w-[62%] h-4 rounded-full opacity-32"
                 style={{
                   background:
-                    'radial-gradient(ellipse at center, rgba(66, 30, 4, 0.78) 0%, rgba(102, 52, 10, 0.24) 55%, transparent 82%)'
+                    'radial-gradient(ellipse at center, rgba(66, 30, 4, 0.72) 0%, rgba(102, 52, 10, 0.20) 55%, transparent 80%)'
                 }}
               />
             </div>
           </motion.div>
 
-          {/* Right Column: Staggered 3 ZEMZAMI Quality Pillars */}
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:col-span-4 space-y-4 max-w-sm mx-auto lg:mx-0"
-          >
-            <p className="text-sm sm:text-[15px] font-semibold text-stone-900 leading-snug text-center lg:text-left">
+          {/* Right Column: 3 ZEMZAMI Quality Pillars */}
+          <div className="lg:col-span-4 space-y-4 max-w-sm mx-auto lg:mx-0">
+            <p className="text-sm sm:text-[15px] font-semibold text-[#2d1412] leading-snug text-center lg:text-left">
               La promesse Zemzami dans chaque pot :
             </p>
             <ul className="space-y-3">
-              {CATALOG_VALUES.map((val, idx) => {
+              {CATALOG_VALUES.map((val) => {
                 const Icon = val.icon;
                 return (
-                  <motion.li
-                    key={val.id}
-                    initial={{ opacity: 0, x: 16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.3 }}
-                    transition={{ duration: 0.45, delay: 0.18 + idx * 0.08 }}
-                    className="flex items-center gap-3.5"
-                  >
+                  <li key={val.id} className="flex items-center gap-3.5">
                     <span
                       className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center shadow-sm ${val.badgeBg}`}
                     >
                       <Icon className="w-4 h-4" strokeWidth={2.1} />
                     </span>
-                    <span className="text-sm font-semibold text-[#5a1a18] leading-snug">
+                    <span className="text-sm font-semibold text-[#4a1015] leading-snug">
                       {val.label}
                     </span>
-                  </motion.li>
+                  </li>
                 );
               })}
             </ul>
-          </motion.div>
+          </div>
         </div>
       </div>
 
-      {/* PURE FRAMELESS 8K HD 3D PRODUCT STAGE — Desktop panoramic 3D + Mobile large swipeable jars */}
-      <motion.div
-        initial={{ opacity: 0, y: 32 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-        className="relative z-10 w-full max-w-[1440px] mx-auto px-0 sm:px-6"
-      >
+      {/* PURE FRAMELESS HD 3D PRODUCT STAGE — Instant Visibility (ZERO opacity:0 lag!) */}
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto px-0 sm:px-6">
         {isDesktopMd ? (
           /* Desktop & Tablet (>=768px): Full 9-product panoramic 3D stage */
           <div className="relative w-full h-[440px] lg:h-[510px]">
@@ -308,7 +269,7 @@ export default function ZemzamiLineupSection({ onOpenProduct }) {
           /* Mobile (<768px): Infinite looping swipeable lineup with equalized same-format jar heights */
           <MobileInfiniteLineupStrip onOpenProduct={onOpenProduct} />
         )}
-      </motion.div>
+      </div>
     </section>
   );
 }

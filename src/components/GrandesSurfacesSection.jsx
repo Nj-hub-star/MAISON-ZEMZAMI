@@ -1,5 +1,3 @@
-import { motion } from 'framer-motion';
-
 const GRANDES_SURFACES = [
   {
     id: 'marjane',
@@ -108,43 +106,27 @@ export default function GrandesSurfacesSection() {
       className="relative bg-transparent py-16 sm:py-24 lg:py-28 overflow-hidden"
     >
       <div className="max-w-3xl mx-auto text-center px-5 sm:px-10 mb-10 sm:mb-14">
-        <motion.h2
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        <h2
           style={{ fontFamily: 'var(--font-editorial)' }}
-          className="text-3xl sm:text-5xl font-semibold text-[#3f1112] tracking-tight leading-[1.1] mb-3.5"
+          className="text-3xl sm:text-5xl font-semibold text-[#3a0b10] tracking-tight leading-[1.1] mb-3.5"
         >
           Où trouver les produits ZEMZAMI
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-          className="text-stone-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed"
-        >
+        <p className="text-[#4a3d35] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
           Cliquez sur une enseigne pour ouvrir directement l&apos;itinéraire vers le magasin le plus
           proche sur Google Maps.
-        </motion.p>
+        </p>
       </div>
 
-      {/* Pure Frameless Official Logos Only — ZERO boxes, ZERO borders, ZERO extra text! */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.55, delay: 0.14, ease: [0.22, 1, 0.36, 1] }}
-        className="partner-marquee-shell relative w-full overflow-hidden py-4"
-      >
+      {/* Pure Frameless Official Logos Only — Instant Visibility */}
+      <div className="partner-marquee-shell relative w-full overflow-hidden py-4">
         <div className="partner-marquee-track items-center gap-6 sm:gap-10 px-4">
           {marqueeItems.map((partner, idx) => (
             <PartnerLogo key={`${partner.id}-${idx}`} partner={partner} />
           ))}
         </div>
-      </motion.div>
+      </div>
     </section>
   );
 }

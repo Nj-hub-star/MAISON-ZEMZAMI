@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { ArrowUp, ArrowUpRight, Mail, Phone } from 'lucide-react';
 
 export default function Footer() {
@@ -8,28 +7,24 @@ export default function Footer() {
       <div className="relative pt-4 pb-14 sm:pb-16">
         <div
           aria-hidden="true"
-          className="absolute inset-x-0 top-0 h-1/2 bg-[#fffdf7] pointer-events-none"
+          className="absolute inset-x-0 top-0 h-1/2 bg-[#fcf9f2] pointer-events-none"
         />
 
         <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-10 lg:px-12">
-          <motion.div
-            initial={{ opacity: 0, y: 22 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.25 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 lg:p-12 border border-amber-300/20 shadow-[0_28px_68px_rgba(20,5,6,0.34)]"
+          <div
+            className="relative overflow-hidden rounded-[28px] sm:rounded-[34px] p-6 sm:p-10 lg:p-12 border border-amber-300/22 shadow-[0_28px_68px_rgba(20,5,6,0.34)]"
             style={{
               background:
-                'linear-gradient(135deg, #3a0d10 0%, #56161a 52%, #2b090b 100%)'
+                'linear-gradient(135deg, #380b0f 0%, #58141a 52%, #29070a 100%)'
             }}
           >
-            {/* Soft warm golden studio rim-light inside the burgundy card */}
+            {/* Soft warm golden studio rim-light inside the burgundy card (zero blur filter) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-24 -right-20 w-[360px] h-[360px] rounded-full opacity-25 blur-3xl"
+              className="pointer-events-none absolute -top-24 -right-20 w-[380px] h-[380px] rounded-full opacity-30"
               style={{
                 background:
-                  'radial-gradient(circle, rgba(245, 184, 46, 0.65) 0%, transparent 70%)'
+                  'radial-gradient(circle, rgba(245, 184, 46, 0.65) 0%, transparent 68%)'
               }}
             />
 
@@ -99,7 +94,7 @@ export default function Footer() {
                 </div>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
 

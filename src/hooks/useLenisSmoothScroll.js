@@ -11,8 +11,8 @@ export function useLenisSmoothScroll() {
     if (prefersReduced || isCoarsePointer) return undefined;
 
     const lenis = new Lenis({
-      duration: 0.92,
-      wheelMultiplier: 1.05,
+      duration: 0.48,
+      wheelMultiplier: 1.15,
       touchMultiplier: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true

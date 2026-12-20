@@ -77,7 +77,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       powerPreference: 'high-performance'
     });
     renderer.setSize(vw, vh);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setPixelRatio(vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.15));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
 
@@ -130,12 +130,17 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
     const getBaseBeeScale = () => (vw < 640 ? 0.17 : vw < 1024 ? 0.22 : 0.27);
     const pivotXY = (imgX, imgY) => [(imgX - 0.5) * planeW, (0.5 - imgY) * planeH];
 
-    // Cached DOM refs + scroll-dirty flag (ZERO forced layout reflows when idle!)
+    // Cached DOM refs + cached scrollHeight (ZERO forced layout reflows during scroll!)
     let cachedJarCanvas = null;
     let cachedAnchor = null;
+    let cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
     let choreographyDirty = true;
     let lastScrollY = -1;
     const mountTime = performance.now();
+
+    const refreshMaxScroll = () => {
+      cachedMaxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+    };
 
     const getCurrentScrollY = () => {
       if (window.__lenis && typeof window.__lenis.scroll === 'number') {
@@ -224,7 +229,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       choreographyDirty = false;
       const curScrollY = Math.max(0, getCurrentScrollY());
       lastScrollY = curScrollY;
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - vh);
+      const maxScroll = cachedMaxScroll;
       scrollProgress = Math.max(0, Math.min(1, curScrollY / maxScroll));
 
       const beeScale = getBaseBeeScale();
@@ -277,7 +282,11 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
         const cruiseNorm = (curScrollY - takeoffEndPx) / Math.max(1, maxScroll - takeoffEndPx);
         sampleRightToLeftCruise(cruiseNorm, maxScreenX, cruisePosVec);
 
-        forageFactor = computeOrangerForageTarget(beeScale);
+        // Only query Oranger DOM rect when actually in the middle histoire band (eliminates per-scroll layout thrash!)
+        forageFactor =
+          scrollProgress > 0.14 && scrollProgress < 0.72
+            ? computeOrangerForageTarget(beeScale)
+            : 0;
 
         if (forageFactor > 0.001) {
           const transitionArcY = Math.sin(forageFactor * Math.PI) * 0.14;
@@ -552,9 +561,19 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       camera.aspect = vw / vh;
       camera.updateProjectionMatrix();
       renderer.setSize(vw, vh);
+      renderer.setPixelRatio(vw < 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.15));
+      refreshMaxScroll();
       hasSnappedPerch = false;
       choreographyDirty = true;
     };
+    const bodyResizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(() => {
+            refreshMaxScroll();
+            choreographyDirty = true;
+          })
+        : null;
+    if (bodyResizeObserver) bodyResizeObserver.observe(document.body);
     const onScroll = () => {
       choreographyDirty = true;
     };
@@ -574,6 +593,10 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
 
     const animate = (now) => {
       rafId = requestAnimationFrame(animate);
+      if (document.hidden) {
+        lastTime = now;
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
       lastTime = now;
       elapsed += dt;
@@ -641,16 +664,16 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
         target.z + driftOffset.z * freeAir + loopZ
       );
 
-      // Instant, zero-lag scroll synchronization
+      // Ultra-snappy, zero-lag scroll synchronization
       const prevX = pos.x;
       const prevY = pos.y;
       const prevZ = pos.z;
-      const followAlpha = 1 - Math.exp(-24.0 * dt);
+      const followAlpha = 1 - Math.exp(-48.0 * dt);
       pos.lerp(goal, followAlpha);
       const invDt = 1 / Math.max(0.008, dt);
       vel.set((pos.x - prevX) * invDt, (pos.y - prevY) * invDt, (pos.z - prevZ) * invDt);
 
-      curScale += (activeScaleTarget - curScale) * (1 - Math.exp(-18.0 * dt));
+      curScale += (activeScaleTarget - curScale) * (1 - Math.exp(-24.0 * dt));
 
       const speed = vel.length() * freeAir;
       const hoverWeight = freeAir * (1 - smoothstep(0.25, 1.35, speed));
@@ -667,7 +690,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
         Math.max(-0.22, Math.min(0.32, forwardPitch + hoverPitchUp + climbPitch + nectarSipPitch)) + loopRoll * 0.35;
       const targetPitchX = Math.max(-0.14, Math.min(0.14, vel.y * 0.09 * freeAir + Math.cos(t * 2.2) * 0.04 * activeForage));
 
-      const rotAlpha = 1 - Math.exp(-11.0 * dt);
+      const rotAlpha = 1 - Math.exp(-16.0 * dt);
       tiltY += (targetTiltY - tiltY) * rotAlpha;
       bankZ += (targetBankZ - bankZ) * rotAlpha;
       pitchX += (targetPitchX - pitchX) * rotAlpha;
@@ -892,6 +915,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
 
     return () => {
       cancelAnimationFrame(rafId);
+      if (bodyResizeObserver) bodyResizeObserver.disconnect();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('scroll', onScroll);
       window.removeEventListener('mousemove', onMouseMove);
