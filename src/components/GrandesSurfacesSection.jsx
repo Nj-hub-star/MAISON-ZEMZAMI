@@ -1,56 +1,76 @@
+import { memo } from 'react';
+
 const GRANDES_SURFACES = [
   {
     id: 'marjane',
     name: 'Marjane',
-    logo: '/assets/partners/marjane.png',
+    logo: '/assets/partners/marjane.webp',
+    width: 540,
+    height: 265,
     imgClass: 'h-[50px] sm:h-[58px]'
   },
   {
     id: 'marjane-market',
     name: 'Marjane Market',
-    logo: '/assets/partners/marjane_market.png',
+    logo: '/assets/partners/marjane_market.webp',
+    width: 540,
+    height: 211,
     imgClass: 'h-[44px] sm:h-[52px]'
   },
   {
     id: 'carrefour-lv',
     name: 'Carrefour LV',
-    logo: '/assets/partners/carrefour_lv.png',
+    logo: '/assets/partners/carrefour_lv.webp',
+    width: 465,
+    height: 95,
     imgClass: 'h-[34px] sm:h-[40px]'
   },
   {
     id: 'carrefour-market',
     name: 'Carrefour Market',
-    logo: '/assets/partners/carrefour_market.png',
+    logo: '/assets/partners/carrefour_market.webp',
+    width: 485,
+    height: 179,
     imgClass: 'h-[46px] sm:h-[54px]'
   },
   {
     id: 'aswak-assalam',
     name: 'Aswak Assalam',
-    logo: '/assets/partners/aswak_assalam.png',
+    logo: '/assets/partners/aswak_assalam.webp',
+    width: 342,
+    height: 280,
     imgClass: 'h-[58px] sm:h-[66px]'
   },
   {
     id: 'kazyon',
     name: 'KAZYON',
-    logo: '/assets/partners/kazyon.png',
+    logo: '/assets/partners/kazyon.webp',
+    width: 300,
+    height: 81,
     imgClass: 'h-[38px] sm:h-[44px]'
   },
   {
     id: 'bim',
     name: 'BIM',
-    logo: '/assets/partners/bim.png',
+    logo: '/assets/partners/bim.webp',
+    width: 360,
+    height: 173,
     imgClass: 'h-[40px] sm:h-[46px]'
   },
   {
     id: 'supeco',
     name: 'Supeco',
-    logo: '/assets/partners/supeco.png',
+    logo: '/assets/partners/supeco.webp',
+    width: 380,
+    height: 109,
     imgClass: 'h-[38px] sm:h-[44px]'
   },
   {
     id: 'atacadao',
     name: 'Atacadão',
-    logo: '/assets/partners/atacadao.png',
+    logo: '/assets/partners/atacadao.webp',
+    width: 420,
+    height: 118,
     imgClass: 'h-[38px] sm:h-[44px]'
   }
 ];
@@ -76,30 +96,31 @@ const MAPS_URLS = {
     'https://www.google.com/maps/dir/?api=1&destination=Atacadao+Maroc+near+me&travelmode=driving'
 };
 
-function PartnerLogo({ partner }) {
+const PartnerLogo = memo(function PartnerLogo({ partner, decorative }) {
   return (
     <a
       href={MAPS_URLS[partner.id]}
       target="_blank"
       rel="noopener noreferrer"
+      tabIndex={decorative ? -1 : undefined}
       aria-label={`Itinéraire Google Maps vers le ${partner.name} le plus proche`}
-      className="group shrink-0 flex items-center justify-center px-6 sm:px-10 py-4 cursor-pointer focus:outline-none"
+      className="group shrink-0 flex items-center justify-center px-8 sm:px-12 py-4 cursor-pointer focus:outline-none"
     >
       <img
         src={partner.logo}
-        alt={partner.name}
-        loading="lazy"
+        alt={decorative ? '' : partner.name}
+        width={partner.width}
+        height={partner.height}
+        loading="eager"
         decoding="async"
         draggable={false}
-        className={`w-auto object-contain select-none opacity-90 group-hover:opacity-100 group-hover:scale-110 transition-all duration-300 ${partner.imgClass}`}
+        className={`w-auto object-contain select-none opacity-92 group-hover:opacity-100 group-hover:scale-108 transition-transform duration-300 ${partner.imgClass}`}
       />
     </a>
   );
-}
+});
 
 export default function GrandesSurfacesSection() {
-  const marqueeItems = [...GRANDES_SURFACES, ...GRANDES_SURFACES];
-
   return (
     <section
       id="points-de-vente"
@@ -119,12 +140,29 @@ export default function GrandesSurfacesSection() {
         </p>
       </div>
 
-      {/* Pure Frameless Official Logos Only — Instant Visibility */}
+      {/* Seamless Pure-GPU 60fps Partner Marquee — ZERO mask-image compositing lag! */}
       <div className="partner-marquee-shell relative w-full overflow-hidden py-4">
-        <div className="partner-marquee-track items-center gap-6 sm:gap-10 px-4">
-          {marqueeItems.map((partner, idx) => (
-            <PartnerLogo key={`${partner.id}-${idx}`} partner={partner} />
-          ))}
+        {/* Static GPU edge-fade overlays matching #fcf9f2 alabaster silk canvas */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-28 z-10 bg-gradient-to-r from-[#fcf9f2] via-[#fcf9f2]/85 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-y-0 right-0 w-16 sm:w-28 z-10 bg-gradient-to-l from-[#fcf9f2] via-[#fcf9f2]/85 to-transparent"
+        />
+
+        <div className="partner-marquee-track">
+          <div className="partner-marquee-group">
+            {GRANDES_SURFACES.map((partner) => (
+              <PartnerLogo key={`a-${partner.id}`} partner={partner} decorative={false} />
+            ))}
+          </div>
+          <div className="partner-marquee-group" aria-hidden="true">
+            {GRANDES_SURFACES.map((partner) => (
+              <PartnerLogo key={`b-${partner.id}`} partner={partner} decorative />
+            ))}
+          </div>
         </div>
       </div>
     </section>

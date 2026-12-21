@@ -9,7 +9,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: "Miel de Fleur d'Oranger",
     arabic: 'عسل الليمون',
     category: 'Monofloral · Pot en verre',
-    image: '/assets/catalog_studio/studio_oranger.webp',
+    image: '/assets/catalog_studio/studio_oranger.webp?v=2',
     imageWidth: 487,
     imageHeight: 860,
     description:
@@ -21,9 +21,9 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Délicieux avec les msemen et les baghrir, ou en filet sur une salade de fruits frais.',
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_250g.webp', width: 509, height: 700, relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_450g.webp', width: 446, height: 780, relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_oranger.webp', width: 487, height: 860, relH: 1.00 }
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_250g.webp?v=2', width: 509, height: 700, relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/oranger_450g.webp?v=2', width: 446, height: 780, relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_oranger.webp?v=2', width: 487, height: 860, relH: 1.00 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -64,7 +64,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel au Gingembre',
     arabic: 'عسل حر بالزنجبيل',
     category: 'Spécialité · Pot hexagonal',
-    image: '/assets/catalog_studio/studio_gingembre.webp',
+    image: '/assets/catalog_studio/studio_gingembre.webp?v=2',
     imageWidth: 708,
     imageHeight: 838,
     description:
@@ -76,8 +76,8 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Dans un thé chaud, un jus de citron, ou pour laquer une volaille en fin de cuisson.',
     formats: [
-      { weight: '250 g', container: 'Pot hexagonal', image: '/assets/catalog_formats/gingembre_250g.webp', width: 541, height: 720, relH: 0.84 },
-      { weight: '450 g', container: 'Pot hexagonal', image: '/assets/catalog_studio/studio_gingembre.webp', width: 708, height: 838, relH: 1.00 }
+      { weight: '250 g', container: 'Pot hexagonal', image: '/assets/catalog_formats/gingembre_250g.webp?v=2', width: 541, height: 720, relH: 0.84 },
+      { weight: '450 g', container: 'Pot hexagonal', image: '/assets/catalog_studio/studio_gingembre.webp?v=2', width: 708, height: 838, relH: 1.00 }
     ],
     defaultFormatIndex: 1,
     theme: {
@@ -117,7 +117,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: "Miel d'Eucalyptus",
     arabic: 'عسل الأوكاليبتوس',
     category: 'Monofloral · Boisé',
-    image: '/assets/catalog_studio/studio_eucalyptus.webp',
+    image: '/assets/catalog_studio/studio_eucalyptus.webp?v=2',
     imageWidth: 489,
     imageHeight: 860,
     description:
@@ -129,9 +129,9 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Une cuillère dans une infusion chaude au citron, les soirs d'hiver.",
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_250g.webp', width: 527, height: 700, relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_450g.webp', width: 454, height: 780, relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_eucalyptus.webp', width: 489, height: 860, relH: 1.00 }
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_250g.webp?v=2', width: 527, height: 700, relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/eucalyptus_450g.webp?v=2', width: 454, height: 780, relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_eucalyptus.webp?v=2', width: 489, height: 860, relH: 1.00 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -172,7 +172,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Petit Abi',
     arabic: 'بتي أبي – عسل الأزهار المختلفة',
     category: 'Pour les Petits · Flacon souple',
-    image: '/assets/catalog_studio/studio_petit_abi.webp',
+    image: '/assets/catalog_studio/studio_petit_abi.webp?v=2',
     imageWidth: 511,
     imageHeight: 862,
     description:
@@ -184,7 +184,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Un filet sur une crêpe, une tartine ou un bol de lait chaud. (Ne convient pas aux enfants de moins d'un an.)",
     formats: [
-      { weight: '350 g', container: 'Flacon souple', image: '/assets/catalog_studio/studio_petit_abi.webp', width: 511, height: 862, relH: 1.00 }
+      { weight: '350 g', container: 'Flacon souple', image: '/assets/catalog_studio/studio_petit_abi.webp?v=2', width: 511, height: 862, relH: 1.00 }
     ],
     defaultFormatIndex: 0,
     theme: {
@@ -225,7 +225,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel de Thym',
     arabic: 'عسل الزعتر',
     category: 'Monofloral · Caractère',
-    image: '/assets/catalog_studio/studio_thym.webp',
+    image: '/assets/catalog_studio/studio_thym.webp?v=2',
     imageWidth: 488,
     imageHeight: 860,
     description:
@@ -237,9 +237,9 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'À savourer pur, ou à fondre dans une boisson tiède plutôt que bouillante pour garder tous ses arômes.',
     formats: [
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_250g.webp', width: 506, height: 700, relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_450g.webp', width: 456, height: 780, relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_thym.webp', width: 488, height: 860, relH: 1.00 }
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_250g.webp?v=2', width: 506, height: 700, relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/thym_450g.webp?v=2', width: 456, height: 780, relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_thym.webp?v=2', width: 488, height: 860, relH: 1.00 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -280,7 +280,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Toutes Fleurs en boîte',
     arabic: 'عسل الأزهار المختلفة – علب',
     category: 'Boîtes métal & Pot PET',
-    image: '/assets/catalog_studio/studio_boite.webp',
+    image: '/assets/catalog_studio/studio_boite.webp?v=2',
     imageWidth: 672,
     imageHeight: 838,
     description:
@@ -292,10 +292,10 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Refermez bien la boîte après usage et conservez-la à l'abri de l'humidité et de la chaleur.",
     formats: [
-      { weight: '225 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_225g.webp', width: 611, height: 556, relH: 0.68 },
-      { weight: '450 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_450g.webp', width: 501, height: 760, relH: 0.88 },
-      { weight: '850 g', container: 'Boîte métal', image: '/assets/catalog_studio/studio_boite.webp', width: 672, height: 838, relH: 1.00 },
-      { weight: '250 g · PET', container: 'Pot PET couvercle rouge', image: '/assets/catalog_formats/boite_250g_pet.webp', width: 330, height: 608, relH: 0.84 }
+      { weight: '225 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_225g.webp?v=2', width: 611, height: 556, relH: 0.68 },
+      { weight: '450 g', container: 'Boîte métal', image: '/assets/catalog_formats/boite_450g.webp?v=2', width: 501, height: 760, relH: 0.88 },
+      { weight: '850 g', container: 'Boîte métal', image: '/assets/catalog_studio/studio_boite.webp?v=2', width: 672, height: 838, relH: 1.00 },
+      { weight: '250 g · PET', container: 'Pot PET couvercle rouge', image: '/assets/catalog_formats/boite_250g_pet.webp?v=2', width: 330, height: 608, relH: 0.84 }
     ],
     defaultFormatIndex: 2,
     theme: {
@@ -336,7 +336,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Thé vert 4011',
     arabic: 'شاي الصين الأخضر 4011',
     category: 'Aussi chez Zemzami · Chaâra supérieure',
-    image: '/assets/catalog_studio/studio_the_4011.webp',
+    image: '/assets/catalog_studio/studio_the_4011.webp?v=2',
     imageWidth: 634,
     imageHeight: 853,
     description:
@@ -348,8 +348,8 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: "Rincez le thé à l'eau bouillante, ajoutez la menthe fraîche et le sucre, puis laissez infuser 3 à 4 minutes.",
     formats: [
-      { weight: '200 g', container: 'Boîte carton', image: '/assets/catalog_formats/the_4011_200g.webp', width: 634, height: 853, relH: 0.86 },
-      { weight: '500 g', container: 'Boîte carton', image: '/assets/catalog_studio/studio_the_4011.webp', width: 634, height: 853, relH: 1.00 }
+      { weight: '200 g', container: 'Boîte carton', image: '/assets/catalog_formats/the_4011_200g.webp?v=2', width: 634, height: 853, relH: 0.86 },
+      { weight: '500 g', container: 'Boîte carton', image: '/assets/catalog_studio/studio_the_4011.webp?v=2', width: 634, height: 853, relH: 1.00 }
     ],
     defaultFormatIndex: 1,
     theme: {
@@ -389,7 +389,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel Toutes Fleurs',
     arabic: 'عسل الأزهار المختلفة',
     category: 'Pots en verre · Signature',
-    image: '/assets/catalog_studio/studio_toutes_fleurs.webp',
+    image: '/assets/catalog_studio/studio_toutes_fleurs.webp?v=2',
     imageWidth: 489,
     imageHeight: 859,
     description:
@@ -401,10 +401,10 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Sur une tranche de pain, dans un bol de yaourt, ou pour adoucir naturellement le thé à la menthe.',
     formats: [
-      { weight: '125 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_125g.webp', width: 310, height: 544, relH: 0.64 },
-      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_250g.webp', width: 473, height: 648, relH: 0.78 },
-      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_450g.webp', width: 457, height: 780, relH: 0.90 },
-      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_toutes_fleurs.webp', width: 489, height: 859, relH: 1.00 }
+      { weight: '125 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_125g.webp?v=2', width: 310, height: 544, relH: 0.64 },
+      { weight: '250 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_250g.webp?v=2', width: 473, height: 648, relH: 0.78 },
+      { weight: '450 g', container: 'Pot verre', image: '/assets/catalog_formats/toutes_fleurs_450g.webp?v=2', width: 457, height: 780, relH: 0.90 },
+      { weight: '900 g', container: 'Pot verre', image: '/assets/catalog_studio/studio_toutes_fleurs.webp?v=2', width: 489, height: 859, relH: 1.00 }
     ],
     defaultFormatIndex: 3,
     theme: {
@@ -445,7 +445,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     name: 'Miel Toutes Fleurs 20 g',
     arabic: 'عسل الأزهار المختلفة – 20 غ',
     category: 'Format Individuel · Barquette 20 g',
-    image: '/assets/products/hd_9_portion_20g.webp',
+    image: '/assets/products/hd_9_portion_20g.webp?v=2',
     imageWidth: 640,
     imageHeight: 386,
     description:
@@ -457,7 +457,7 @@ export const ZEMZAMI_CATALOG_PRODUCTS = [
     ],
     tip: 'Tirez simplement la languette OPEN pour savourer votre dose de miel pur sur une tartine chaude ou avec un thé à la menthe.',
     formats: [
-      { weight: '20 g', container: 'Barquette individuelle', image: '/assets/products/hd_9_portion_20g.webp', width: 640, height: 386, relH: 0.56 }
+      { weight: '20 g', container: 'Barquette individuelle', image: '/assets/products/hd_9_portion_20g.webp?v=2', width: 640, height: 386, relH: 0.56 }
     ],
     defaultFormatIndex: 0,
     theme: {

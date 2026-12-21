@@ -187,16 +187,16 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-            {/* STUDIO PRODUCT STAGE — Frameless, airy, 100% UNCLIPPED from lid to base */}
+            {/* STUDIO PRODUCT STAGE — Frameless, airy, 100% UNCLIPPED with real 3D physical studio grounding */}
             <div className="lg:col-span-6 lg:order-2 flex flex-col items-center">
-              <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px] h-[260px] sm:h-[330px] lg:h-[430px] flex items-end justify-center px-6 pt-3 pb-2">
-                {/* Soft sunlit studio halo directly behind jar */}
+              <div className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px] h-[265px] sm:h-[335px] lg:h-[435px] flex items-end justify-center px-6 pt-3 pb-0">
+                {/* Soft sunlit studio backlight directly behind the glass jar */}
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-x-8 inset-y-4 rounded-full opacity-80"
+                  className="pointer-events-none absolute inset-x-6 inset-y-4 rounded-full opacity-85"
                   style={{
                     background:
-                      'radial-gradient(circle at 50% 54%, rgba(255,255,255,0.92) 0%, transparent 70%)'
+                      'radial-gradient(circle at 50% 52%, rgba(255,255,255,0.95) 0%, rgba(255,252,244,0.45) 45%, transparent 72%)'
                   }}
                 />
 
@@ -208,11 +208,11 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                     aria-hidden="true"
                     decoding="async"
                     draggable={false}
-                    className="pointer-events-none select-none absolute bottom-3 left-3 sm:left-6 w-20 sm:w-28 lg:w-32 h-auto object-contain opacity-92 -rotate-12 z-0"
+                    className="pointer-events-none select-none absolute bottom-1 left-3 sm:left-6 w-20 sm:w-28 lg:w-32 h-auto object-contain opacity-92 -rotate-12 z-0"
                   />
                 )}
 
-                {/* Real Photographed Product Packshot — guaranteed 100% visible, zero top clipping */}
+                {/* Real Studio-Mastered Product Packshot — guaranteed 100% visible, zero top clipping */}
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={`${product.id}-${fmt.weight}-${fmt.container}`}
@@ -233,20 +233,51 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                         height: `${relHeightPct}%`,
                         maxHeight: '100%'
                       }}
-                      className="w-auto max-w-[82%] object-contain object-bottom select-none"
+                      className="w-auto max-w-[82%] object-contain object-bottom select-none zemzami-jar-studio"
                     />
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              {/* Clean Studio Ground Shadow */}
+              {/* 3-Layer Physical Studio Counter Grounding (Contact Crease + Honey Caustic Glow + Subtle Mirror Reflection) */}
               <div
                 aria-hidden="true"
-                className="w-44 sm:w-52 h-5 -mt-1.5 rounded-full pointer-events-none opacity-55"
-                style={{
-                  background: `radial-gradient(ellipse at center, ${product.theme.halo || 'rgba(45,18,6,0.45)'} 0%, rgba(45,18,6,0.14) 50%, transparent 76%)`
-                }}
-              />
+                className="relative w-full max-w-[360px] sm:max-w-[420px] lg:max-w-[460px] flex flex-col items-center pointer-events-none -mt-1.5"
+              >
+                {/* Layer 1: Tight dark ambient-occlusion contact crease hugging the glass base */}
+                <div
+                  className="w-36 sm:w-44 h-2.5 rounded-full relative z-20"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(26,9,2,0.62) 0%, rgba(48,18,4,0.24) 48%, transparent 76%)'
+                  }}
+                />
+                {/* Layer 2: Soft directional studio cast shadow + warm honey caustic bounce */}
+                <div
+                  className="w-56 sm:w-68 h-6 -mt-2 rounded-full relative z-10 opacity-80"
+                  style={{
+                    background: `radial-gradient(ellipse at center, ${product.theme.halo || 'rgba(45,18,6,0.42)'} 0%, rgba(45,18,6,0.16) 46%, transparent 76%)`
+                  }}
+                />
+                {/* Layer 3: Subtle polished marble/studio surface reflection aligned pixel-for-pixel with jar base */}
+                <div className="relative z-0 -mt-3.5 h-10 sm:h-12 lg:h-16 w-full overflow-hidden flex items-start justify-center">
+                  <div className="w-full h-[265px] sm:h-[335px] lg:h-[435px] px-6 flex items-start justify-center">
+                    <img
+                      src={fmt.image}
+                      alt=""
+                      width={fmt.width}
+                      height={fmt.height}
+                      decoding="async"
+                      draggable={false}
+                      style={{
+                        height: `${relHeightPct}%`,
+                        maxHeight: '100%'
+                      }}
+                      className="w-auto max-w-[82%] object-contain object-bottom zemzami-jar-reflection"
+                    />
+                  </div>
+                </div>
+              </div>
             </div>
 
             {/* EDITORIAL COPY & FORMATS COLUMN */}
@@ -412,19 +443,30 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                           height: `${pct}%`,
                           maxHeight: '100%'
                         }}
-                        className="w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 select-none"
+                        className="w-auto max-w-full object-contain object-bottom transition-transform duration-300 group-hover:-translate-y-1.5 select-none zemzami-jar-studio-sm relative z-10"
                       />
                     </div>
 
-                    {/* Soft grounded shadow under format thumbnail */}
+                    {/* Crisp 2-layer physical shelf contact crease + soft studio cast shadow */}
                     <div
                       aria-hidden="true"
-                      className="w-20 sm:w-24 h-2.5 -mt-0.5 rounded-full opacity-40 pointer-events-none"
-                      style={{
-                        background:
-                          'radial-gradient(ellipse at center, rgba(45,18,6,0.5) 0%, transparent 72%)'
-                      }}
-                    />
+                      className="relative flex flex-col items-center w-full -mt-1 pointer-events-none"
+                    >
+                      <div
+                        className="w-16 sm:w-20 h-2 rounded-full"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse at center, rgba(28,10,2,0.58) 0%, rgba(52,22,6,0.22) 48%, transparent 76%)'
+                        }}
+                      />
+                      <div
+                        className="w-24 sm:w-28 h-3 -mt-1.5 rounded-full opacity-75"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse at center, rgba(58,24,6,0.26) 0%, rgba(88,42,10,0.08) 52%, transparent 78%)'
+                        }}
+                      />
+                    </div>
 
                     <div
                       className="mt-3 pt-2.5 w-full max-w-[120px] border-t-2 transition-colors text-center"
@@ -587,7 +629,7 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
               }}
               className="group rounded-2xl border p-4 sm:p-6 text-center flex flex-col items-center justify-between gap-4 transition-transform duration-300 hover:-translate-y-1 cursor-pointer"
             >
-              <div className="h-[125px] sm:h-[155px] w-full flex items-end justify-center pt-1">
+              <div className="h-[130px] sm:h-[160px] w-full flex flex-col items-center justify-end pt-1">
                 <img
                   src={item.image}
                   alt={item.name}
@@ -596,7 +638,16 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                   loading="lazy"
                   decoding="async"
                   draggable={false}
-                  className="max-h-full max-w-[85%] w-auto object-contain object-bottom transition-transform duration-300 group-hover:scale-105"
+                  className="max-h-[120px] sm:max-h-[148px] max-w-[85%] w-auto object-contain object-bottom transition-transform duration-300 group-hover:scale-105 zemzami-jar-studio-sm relative z-10"
+                />
+                {/* Crisp physical contact shadow grounding each collection jar */}
+                <div
+                  aria-hidden="true"
+                  className="w-20 sm:w-24 h-2.5 -mt-1 rounded-full pointer-events-none relative z-0"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(28,10,2,0.54) 0%, rgba(56,24,6,0.18) 50%, transparent 78%)'
+                  }}
                 />
               </div>
               <div>

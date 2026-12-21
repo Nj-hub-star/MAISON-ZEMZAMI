@@ -19,15 +19,15 @@ function useIsDesktopMd() {
 
 // Equalized mobile lineup heights: all 4 identical-format glass jars match at exact h-[224px]!
 const MOBILE_LINEUP_JARS = [
-  { id: 'toutes-fleurs', url: '/assets/products/hd_4_toutes_fleurs.webp', alt: 'Miel Toutes Fleurs Zemzami', h: 'h-[224px]' },
-  { id: 'oranger', url: '/assets/products/hd_3_oranger.webp', alt: "Miel d'Oranger Zemzami", h: 'h-[224px]' },
-  { id: 'thym', url: '/assets/products/hd_5_thym.webp', alt: 'Miel de Thym Zemzami', h: 'h-[224px]' },
-  { id: 'eucalyptus', url: '/assets/products/hd_6_eucalyptus.webp', alt: "Miel d'Eucalyptus Zemzami", h: 'h-[224px]' },
-  { id: 'gingembre', url: '/assets/products/hd_7_gingembre.webp', alt: 'Miel au Gingembre Zemzami', h: 'h-[178px]' },
-  { id: 'petit-abi', url: '/assets/products/hd_2_petit_abi.webp', alt: 'Miel Petit Abi Zemzami', h: 'h-[196px]' },
-  { id: 'toutes-fleurs-tin', url: '/assets/products/hd_8_tin.webp', alt: 'Miel Boîte Collector Zemzami', h: 'h-[196px]' },
-  { id: 'tea-4011', url: '/assets/products/hd_1_4011.webp', alt: 'Thé Vert 4011 Zemzami', h: 'h-[168px]' },
-  { id: 'portion-20g', url: '/assets/products/hd_9_portion_20g.webp', alt: 'Miel Toutes Fleurs Portion 20g Zemzami', h: 'h-[58px]' }
+  { id: 'toutes-fleurs', url: '/assets/products/hd_4_toutes_fleurs.webp?v=2', alt: 'Miel Toutes Fleurs Zemzami', h: 'h-[224px]', w: 380, ih: 688 },
+  { id: 'oranger', url: '/assets/products/hd_3_oranger.webp?v=2', alt: "Miel d'Oranger Zemzami", h: 'h-[224px]', w: 305, ih: 555 },
+  { id: 'thym', url: '/assets/products/hd_5_thym.webp?v=2', alt: 'Miel de Thym Zemzami', h: 'h-[224px]', w: 341, ih: 598 },
+  { id: 'eucalyptus', url: '/assets/products/hd_6_eucalyptus.webp?v=2', alt: "Miel d'Eucalyptus Zemzami", h: 'h-[224px]', w: 336, ih: 592 },
+  { id: 'gingembre', url: '/assets/products/hd_7_gingembre.webp?v=2', alt: 'Miel au Gingembre Zemzami', h: 'h-[178px]', w: 345, ih: 463 },
+  { id: 'petit-abi', url: '/assets/products/hd_2_petit_abi.webp?v=2', alt: 'Miel Petit Abi Zemzami', h: 'h-[196px]', w: 326, ih: 545 },
+  { id: 'toutes-fleurs-tin', url: '/assets/products/hd_8_tin.webp?v=2', alt: 'Miel Boîte Collector Zemzami', h: 'h-[196px]', w: 335, ih: 535 },
+  { id: 'tea-4011', url: '/assets/products/hd_1_4011.webp?v=2', alt: 'Thé Vert 4011 Zemzami', h: 'h-[168px]', w: 618, ih: 560 },
+  { id: 'portion-20g', url: '/assets/products/hd_9_portion_20g.webp?v=2', alt: 'Miel Toutes Fleurs Portion 20g Zemzami', h: 'h-[58px]', w: 640, ih: 386 }
 ];
 
 function MobileInfiniteLineupStrip({ onOpenProduct }) {
@@ -103,19 +103,30 @@ function MobileInfiniteLineupStrip({ onOpenProduct }) {
             <img
               src={jar.url}
               alt={jar.alt}
+              width={jar.w}
+              height={jar.ih}
               draggable={false}
               loading="lazy"
               decoding="async"
-              className={`${jar.h} w-auto object-contain select-none`}
+              className={`${jar.h} w-auto object-contain select-none zemzami-jar-studio-sm relative z-10`}
             />
-            <div
-              aria-hidden="true"
-              className="w-24 h-3.5 -mt-1.5 rounded-full opacity-40"
-              style={{
-                background:
-                  'radial-gradient(ellipse at center, rgba(62, 32, 8, 0.56) 0%, rgba(92, 48, 12, 0) 74%)'
-              }}
-            />
+            {/* Realistic 2-layer physical contact crease + soft floor shadow */}
+            <div className="relative flex flex-col items-center w-full -mt-1.5 pointer-events-none" aria-hidden="true">
+              <div
+                className="w-[74%] max-w-[104px] h-2 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(30, 12, 2, 0.56) 0%, rgba(56, 26, 6, 0.22) 48%, transparent 76%)'
+                }}
+              />
+              <div
+                className="w-[92%] max-w-[134px] h-3.5 -mt-1.5 rounded-full"
+                style={{
+                  background:
+                    'radial-gradient(ellipse at center, rgba(62, 30, 6, 0.24) 0%, rgba(92, 48, 12, 0.08) 52%, transparent 78%)'
+                }}
+              />
+            </div>
           </button>
         ))}
       </div>

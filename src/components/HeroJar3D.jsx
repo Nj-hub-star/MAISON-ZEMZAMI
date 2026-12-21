@@ -89,17 +89,21 @@ export default function HeroJar3D() {
       powerPreference: 'high-performance'
     });
     renderer.setSize(initW, initH, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
 
-    // Physical unit calibration for Three.js r173 (Math.PI scale keeps sunlit photo brightness natural & luminous)
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xfff1b8, Math.PI * 0.98);
+    // Physical unit calibration for Three.js r173 (crisp sunlit studio key + warm rim sheen)
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xfff1c2, Math.PI * 0.94);
     scene.add(hemi);
 
-    const sunKey = new THREE.DirectionalLight(0xfffdf5, Math.PI * 0.36);
+    const sunKey = new THREE.DirectionalLight(0xfffdf6, Math.PI * 0.42);
     sunKey.position.set(2.0, 3.6, 4.4);
     scene.add(sunKey);
+
+    const rimFill = new THREE.DirectionalLight(0xfff5d6, Math.PI * 0.16);
+    rimFill.position.set(-3.2, 1.8, 3.2);
+    scene.add(rimFill);
 
     let planeAspect = 1084 / 747;
     const planeH = 2.12;
@@ -141,8 +145,8 @@ export default function HeroJar3D() {
       sCtx.fill();
       sCtx.restore();
     };
-    drawEllipse(256, 128, 224, 62, 'rgba(68, 30, 4, 0.30)', 'rgba(86, 42, 6, 0.12)', 'rgba(110, 58, 10, 0)');
-    drawEllipse(256, 128, 150, 32, 'rgba(42, 16, 2, 0.36)', 'rgba(68, 30, 4, 0.14)', 'rgba(92, 42, 6, 0)');
+    drawEllipse(256, 128, 228, 64, 'rgba(64, 26, 4, 0.34)', 'rgba(84, 38, 6, 0.14)', 'rgba(110, 58, 10, 0)');
+    drawEllipse(256, 128, 152, 30, 'rgba(34, 12, 2, 0.48)', 'rgba(62, 26, 4, 0.18)', 'rgba(92, 42, 6, 0)');
 
     const shadowTex = track(new THREE.CanvasTexture(shadowCanvas));
     shadowTex.colorSpace = THREE.SRGBColorSpace;
@@ -157,7 +161,7 @@ export default function HeroJar3D() {
 
     // Load pristine natural cutout (NO animated dripping effects anywhere!)
     const loader = new THREE.TextureLoader();
-    loader.load('/assets/zemzami_3d_cutout.webp', (tex) => {
+    loader.load('/assets/zemzami_3d_cutout.webp?v=2', (tex) => {
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
       track(tex);
@@ -183,8 +187,8 @@ export default function HeroJar3D() {
           map: tex,
           transparent: true,
           alphaTest: 0.012,
-          roughness: 0.44,
-          metalness: 0.02,
+          roughness: 0.38,
+          metalness: 0.04,
           side: THREE.FrontSide,
           depthWrite: true
         })

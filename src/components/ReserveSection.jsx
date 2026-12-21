@@ -454,27 +454,40 @@ const MobileTabletShowcase = memo(function MobileTabletShowcase({
                 opacity: isActive ? 1 : 0.62
               }}
             >
-              <img
-                src={item.image}
-                alt={`${item.name} — ${item.arabic}`}
-                width={item.imageWidth}
-                height={item.imageHeight}
-                loading={isNearActive ? 'eager' : 'lazy'}
-                decoding="async"
-                draggable={false}
-                className="h-[310px] sm:h-[375px] w-auto object-contain select-none border-0 shadow-none bg-transparent"
-              />
+              <div className="relative flex flex-col items-center">
+                <img
+                  src={item.image}
+                  alt={`${item.name} — ${item.arabic}`}
+                  width={item.imageWidth}
+                  height={item.imageHeight}
+                  loading={isNearActive ? 'eager' : 'lazy'}
+                  decoding="async"
+                  draggable={false}
+                  className={`h-[310px] sm:h-[375px] w-auto object-contain select-none border-0 shadow-none bg-transparent relative z-10 ${
+                    isActive ? 'zemzami-jar-studio' : ''
+                  }`}
+                />
+                {/* Physical contact occlusion crease directly beneath each jar base */}
+                <div
+                  aria-hidden="true"
+                  className="w-[70%] max-w-[165px] h-3 -mt-2 rounded-full pointer-events-none relative z-0"
+                  style={{
+                    background:
+                      'radial-gradient(ellipse at center, rgba(28, 10, 2, 0.54) 0%, rgba(52, 22, 6, 0.22) 48%, transparent 76%)'
+                  }}
+                />
+              </div>
             </button>
           );
         })}
       </div>
 
-      {/* Grounded Soft Studio Halo Beneath Active Product */}
+      {/* Grounded Studio Plinth Halo + Warm Honey Bounce Beneath Active Product */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mx-auto -mt-6 mb-2 w-44 sm:w-56 h-7 rounded-full opacity-55 transition-opacity duration-500 relative z-10"
+        className="pointer-events-none mx-auto -mt-5 mb-2 w-56 sm:w-68 h-8 rounded-full opacity-75 transition-opacity duration-500 relative z-10"
         style={{
-          background: `radial-gradient(ellipse at center, ${product.theme.halo || `${product.theme.accent}55`} 0%, rgba(44,20,8,0.12) 48%, transparent 76%)`
+          background: `radial-gradient(ellipse at center, ${product.theme.halo || `${product.theme.accent}55`} 0%, rgba(44,20,8,0.18) 46%, transparent 76%)`
         }}
       />
 
@@ -909,12 +922,12 @@ export default function ReserveSection({ onOpenProduct }) {
               ))}
             </AnimatePresence>
 
-            {/* Grounded Luminous Studio Pedestal Halo Beneath Active Centered Product (Zero blur filter) */}
+            {/* Grounded Luminous Studio Plinth Shadow + Honey Caustic Floor Glow */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute left-1/2 top-[67%] -translate-x-1/2 -translate-y-1/2 z-10 w-[340px] h-[68px] rounded-full opacity-60 transition-opacity duration-500"
+              className="pointer-events-none absolute left-1/2 top-[68%] -translate-x-1/2 -translate-y-1/2 z-10 w-[390px] h-[76px] rounded-full opacity-75 transition-opacity duration-500"
               style={{
-                background: `radial-gradient(ellipse at center, ${product.theme.halo || `${product.theme.accent}55`} 0%, rgba(44,20,8,0.14) 48%, transparent 76%)`
+                background: `radial-gradient(ellipse at center, rgba(32,12,2,0.34) 0%, ${product.theme.halo || `${product.theme.accent}55`} 34%, rgba(44,20,8,0.12) 56%, transparent 78%)`
               }}
             />
 
@@ -953,7 +966,7 @@ export default function ReserveSection({ onOpenProduct }) {
                       ref={(el) => {
                         cardRefs.current[idx] = el;
                       }}
-                      className="relative will-change-transform"
+                      className="relative will-change-transform flex flex-col items-center"
                       style={{ transformStyle: 'preserve-3d' }}
                     >
                       <img
@@ -964,9 +977,20 @@ export default function ReserveSection({ onOpenProduct }) {
                         loading={idx <= 2 ? 'eager' : 'lazy'}
                         decoding="async"
                         draggable={false}
-                        className="block w-auto object-contain select-none"
+                        className={`block w-auto object-contain select-none relative z-10 ${
+                          idx === activeIdx ? 'zemzami-jar-studio' : ''
+                        }`}
                         style={{
                           height: 'clamp(285px, 45vh, 420px)'
+                        }}
+                      />
+                      {/* Tight physical contact occlusion crease moving naturally with every jar */}
+                      <div
+                        aria-hidden="true"
+                        className="w-[70%] max-w-[190px] h-3.5 -mt-2 rounded-full pointer-events-none relative z-0"
+                        style={{
+                          background:
+                            'radial-gradient(ellipse at center, rgba(28, 10, 2, 0.56) 0%, rgba(52, 22, 6, 0.22) 48%, transparent 76%)'
                         }}
                       />
                     </div>

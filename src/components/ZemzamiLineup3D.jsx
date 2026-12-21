@@ -54,9 +54,9 @@ function createStudioShadowTexture() {
   };
 
   // Soft directional studio shadow trailing slightly left (key light from upper-right)
-  drawEllipse(228, 134, 225, 58, 'rgba(66, 36, 10, 0.19)', 'rgba(84, 48, 14, 0.08)', 'rgba(110, 66, 20, 0)');
+  drawEllipse(226, 134, 228, 58, 'rgba(60, 30, 8, 0.24)', 'rgba(80, 44, 12, 0.10)', 'rgba(110, 66, 20, 0)');
   // Tight crisp ambient-occlusion contact crease right where glass/box meets the polished floor
-  drawEllipse(256, 128, 172, 26, 'rgba(38, 18, 4, 0.42)', 'rgba(62, 32, 8, 0.16)', 'rgba(92, 48, 12, 0)');
+  drawEllipse(256, 128, 174, 24, 'rgba(30, 12, 2, 0.54)', 'rgba(56, 26, 6, 0.20)', 'rgba(92, 48, 12, 0)');
 
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -67,7 +67,7 @@ function createStudioShadowTexture() {
 function createReflectionMaterial(tex) {
   const uniforms = {
     uMap: { value: tex },
-    uOpacity: { value: 0.17 }
+    uOpacity: { value: 0.20 }
   };
 
   const mat = new THREE.ShaderMaterial({
@@ -93,9 +93,9 @@ function createReflectionMaterial(tex) {
         float fade = pow(smoothstep(0.68, 1.0, vUv.y), 1.85);
         float alpha = col.a * fade * uOpacity;
         if (alpha < 0.004) discard;
-        // Blend softly toward warm ivory floor tone for natural glossy marble/acrylic studio bounce
-        vec3 ivory = vec3(1.0, 0.992, 0.968);
-        vec3 reflColor = mix(col.rgb, ivory, 0.22);
+        // Blend softly toward #fcf9f2 alabaster silk studio floor tone for natural glossy counter bounce
+        vec3 ivory = vec3(0.988, 0.976, 0.949);
+        vec3 reflColor = mix(col.rgb, ivory, 0.20);
         gl_FragColor = vec4(reflColor, alpha);
       }
     `
@@ -109,7 +109,7 @@ function createReflectionMaterial(tex) {
 const STUDIO_PRODUCT_SPECS = [
   {
     id: 'tea-4011',
-    url: '/assets/products/hd_1_4011.webp',
+    url: '/assets/products/hd_1_4011.webp?v=2',
     shape: 'boxes',
     aspect: 618 / 560,
     height: 1.52,
@@ -120,7 +120,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'petit-abi',
-    url: '/assets/products/hd_2_petit_abi.webp',
+    url: '/assets/products/hd_2_petit_abi.webp?v=2',
     shape: 'bottle',
     aspect: 326 / 545,
     height: 1.86,
@@ -131,7 +131,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'oranger',
-    url: '/assets/products/hd_3_oranger.webp',
+    url: '/assets/products/hd_3_oranger.webp?v=2',
     shape: 'jar',
     aspect: 305 / 555,
     height: 2.24,
@@ -142,7 +142,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'toutes-fleurs',
-    url: '/assets/products/hd_4_toutes_fleurs.webp',
+    url: '/assets/products/hd_4_toutes_fleurs.webp?v=2',
     shape: 'jar',
     aspect: 380 / 688,
     height: 2.66,
@@ -153,7 +153,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'thym',
-    url: '/assets/products/hd_5_thym.webp',
+    url: '/assets/products/hd_5_thym.webp?v=2',
     shape: 'jar',
     aspect: 341 / 598,
     height: 2.24,
@@ -164,7 +164,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'eucalyptus',
-    url: '/assets/products/hd_6_eucalyptus.webp',
+    url: '/assets/products/hd_6_eucalyptus.webp?v=2',
     shape: 'jar',
     aspect: 336 / 592,
     height: 2.24,
@@ -175,7 +175,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'gingembre',
-    url: '/assets/products/hd_7_gingembre.webp',
+    url: '/assets/products/hd_7_gingembre.webp?v=2',
     shape: 'hex',
     aspect: 345 / 463,
     height: 1.68,
@@ -186,7 +186,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'toutes-fleurs-tin',
-    url: '/assets/products/hd_8_tin.webp',
+    url: '/assets/products/hd_8_tin.webp?v=2',
     shape: 'tin',
     aspect: 0.77,
     height: 1.88,
@@ -197,7 +197,7 @@ const STUDIO_PRODUCT_SPECS = [
   },
   {
     id: 'portion-20g',
-    url: '/assets/products/hd_9_portion_20g.webp',
+    url: '/assets/products/hd_9_portion_20g.webp?v=2',
     shape: 'portion',
     aspect: 640 / 386,
     height: 0.56,
@@ -238,19 +238,19 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
       powerPreference: 'high-performance'
     });
     renderer.setSize(initW, initH, false);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
 
-    // Bright, crisp, commercial studio lighting calibrated for Three.js r173 (matches HeroJar3D!)
-    const hemi = new THREE.HemisphereLight(0xffffff, 0xfff5dc, Math.PI * 0.96);
+    // Bright, crisp, commercial studio lighting calibrated for Three.js r173
+    const hemi = new THREE.HemisphereLight(0xffffff, 0xfff5dc, Math.PI * 0.94);
     scene.add(hemi);
 
-    const sunKey = new THREE.DirectionalLight(0xfffdf8, Math.PI * 0.36);
+    const sunKey = new THREE.DirectionalLight(0xfffdf8, Math.PI * 0.40);
     sunKey.position.set(4.5, 6.5, 10.0);
     scene.add(sunKey);
 
-    const rimFill = new THREE.DirectionalLight(0xfff9ea, Math.PI * 0.14);
+    const rimFill = new THREE.DirectionalLight(0xfff6de, Math.PI * 0.18);
     rimFill.position.set(-6.0, 2.5, 6.0);
     scene.add(rimFill);
 
@@ -336,8 +336,8 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
           map: tex,
           transparent: true,
           alphaTest: 0.025,
-          roughness: spec.shape === 'boxes' ? 0.55 : 0.36,
-          metalness: spec.shape === 'tin' ? 0.1 : 0.02,
+          roughness: spec.shape === 'boxes' ? 0.50 : 0.31,
+          metalness: spec.shape === 'tin' ? 0.14 : 0.03,
           side: THREE.FrontSide,
           depthWrite: true
         })
@@ -363,7 +363,7 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
         new THREE.MeshBasicMaterial({
           map: shadowTex,
           transparent: true,
-          opacity: 0.88,
+          opacity: 0.94,
           depthWrite: false
         })
       );
@@ -462,11 +462,11 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
         const liftNorm = Math.min(1, entry.curY / 0.14);
         entry.reflMesh.position.set(entry.baseX, -entry.curY * 0.85, entry.curZ - 0.01);
         entry.reflMesh.scale.setScalar(entry.curScale);
-        entry.reflUniforms.uOpacity.value = 0.17 - liftNorm * 0.09;
+        entry.reflUniforms.uOpacity.value = 0.20 - liftNorm * 0.10;
 
         entry.shadowMesh.position.z = entry.curZ + 0.01;
         entry.shadowMesh.scale.setScalar(1.0 + liftNorm * 0.18);
-        entry.shadowMat.opacity = 0.88 - liftNorm * 0.34;
+        entry.shadowMat.opacity = 0.94 - liftNorm * 0.36;
       });
 
       renderer.render(scene, camera);
