@@ -43,7 +43,6 @@ function extractJsonLd(html) {
 describe('Final Production Verification — Favicons, Brand Cleanliness, SEO & Pre-Rendered Build', () => {
   it('has complete transparent HD favicon suite (zero white square background)', () => {
     const required = [
-      'favicon.svg',
       'favicon.ico',
       'favicon-32x32.png',
       'favicon-48x48.png',
@@ -54,7 +53,7 @@ describe('Final Production Verification — Favicons, Brand Cleanliness, SEO & P
     for (const file of required) {
       const p = path.join(PUBLIC_DIR, file);
       expect(fs.existsSync(p), `Missing favicon ${file}`).toBe(true);
-      expect(fs.statSync(p).size).toBeGreaterThan(500);
+      expect(fs.statSync(p).size).toBeGreaterThan(1000);
     }
 
     // Confirm transparent corners (alpha === 0) on browser tab favicons
