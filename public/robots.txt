@@ -1,4 +1,25 @@
+# ZEMZAMI — Robots & Search Indexation Policy
 User-agent: *
 Allow: /
 
+# Major Search Engines & AI Answer Engines (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
 Sitemap: https://maison-zemzami.netlify.app/sitemap.xml
+# AI-readable Brand & Catalog Summary: https://maison-zemzami.netlify.app/llms.txt

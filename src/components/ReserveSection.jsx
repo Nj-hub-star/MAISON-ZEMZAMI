@@ -3,7 +3,7 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { ZEMZAMI_CATALOG_PRODUCTS } from '../data/catalogProducts';
 
 /* ============================================================================
-   MAISON ZEMZAMI — PURE VITRINE RESPONSIVE PRODUCT GALLERY (PERFORMANCE GRADE)
+   ZEMZAMI — PURE VITRINE RESPONSIVE PRODUCT GALLERY (PERFORMANCE GRADE)
    • Dynamic product-based atmospheric themes with smooth GPU opacity cross-fade
    • Pure-CSS GPU-only drifting bokeh motes & botanical float (zero JS tick cost)
    • Auto-sleeping 60fps desktop curved-stream RAF loop + cached layout geometry

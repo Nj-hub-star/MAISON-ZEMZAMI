@@ -11,26 +11,7 @@ import GrandesSurfacesSection from './components/GrandesSurfacesSection';
 import Footer from './components/Footer';
 import ProductMagazinePage from './components/ProductMagazinePage';
 import { ZEMZAMI_CATALOG_PRODUCTS } from './data/catalogProducts';
-
-const DEFAULT_TITLE =
-  'Maison ZEMZAMI — Miel Pur du Maroc depuis 1960 | Oranger, Thym, Eucalyptus & Toutes Fleurs';
-
-const PRODUCT_ID_ALIASES = {
-  'tea-4011': 'the-4011',
-  'toutes-fleurs-tin': 'boite'
-};
-
-function resolveProductId(rawId) {
-  if (!rawId) return null;
-  const normalized = PRODUCT_ID_ALIASES[rawId] || rawId;
-  return ZEMZAMI_CATALOG_PRODUCTS.some((p) => p.id === normalized) ? normalized : null;
-}
-
-function getProductIdFromPath(pathname) {
-  const match = (pathname || '').match(/^\/produit\/([^/?#]+)\/?$/i);
-  if (!match) return null;
-  return resolveProductId(decodeURIComponent(match[1]));
-}
+import { getProductIdFromPath, resolveProductId, syncDocumentSeo } from './utils/seo';
 
 export default function App() {
   useLenisSmoothScroll();
@@ -47,11 +28,9 @@ export default function App() {
     [activeProductId]
   );
 
-  // Sync browser document title with active product magazine page
+  // Sync browser tab title, meta description, canonical & Open Graph tags per active route
   useEffect(() => {
-    document.title = activeProduct
-      ? `${activeProduct.name} (${activeProduct.arabic}) — Maison ZEMZAMI`
-      : DEFAULT_TITLE;
+    syncDocumentSeo(activeProduct);
   }, [activeProduct]);
 
   // Support native browser Back / Forward buttons (Android/iOS/Desktop)
@@ -66,7 +45,7 @@ export default function App() {
 
   // Restore scroll position (or jump to hash section) cleanly when returning to the homepage
   useEffect(() => {
-    if (activeProductId) return;
+    if (activeProductId) return undefined;
     const hash = pendingHashRef.current;
     pendingHashRef.current = '';
 
@@ -92,11 +71,15 @@ export default function App() {
       }
     };
 
+    let timerId = 0;
     const rafId = requestAnimationFrame(() => {
       restore();
-      setTimeout(restore, 60);
+      timerId = setTimeout(restore, 60);
     });
-    return () => cancelAnimationFrame(rafId);
+    return () => {
+      cancelAnimationFrame(rafId);
+      clearTimeout(timerId);
+    };
   }, [activeProductId]);
 
   const openProductPage = useCallback((productOrId) => {

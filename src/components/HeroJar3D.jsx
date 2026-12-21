@@ -69,6 +69,7 @@ export default function HeroJar3D() {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
+    let isDisposed = false;
     let disposables = [];
     const track = (res) => {
       if (res) disposables.push(res);
@@ -162,6 +163,10 @@ export default function HeroJar3D() {
     // Load pristine natural cutout (NO animated dripping effects anywhere!)
     const loader = new THREE.TextureLoader();
     loader.load('/assets/zemzami_3d_cutout.webp?v=2', (tex) => {
+      if (isDisposed) {
+        tex.dispose();
+        return;
+      }
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy() || 4);
       track(tex);
@@ -255,6 +260,7 @@ export default function HeroJar3D() {
     requestRender();
 
     return () => {
+      isDisposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       window.removeEventListener('mousemove', onMouseMove);

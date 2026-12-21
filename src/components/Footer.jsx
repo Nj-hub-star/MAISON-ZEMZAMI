@@ -38,7 +38,7 @@ export default function Footer() {
                   Restons en contact
                 </h2>
                 <p className="text-amber-100/78 text-sm sm:text-[15px] leading-relaxed max-w-md">
-                  Pour toute information sur la gamme Maison ZEMZAMI, nos formats ou nos
+                  Pour toute information sur la gamme ZEMZAMI, nos formats ou nos
                   partenariats de distribution au Maroc, contactez directement notre équipe.
                 </p>
               </div>
@@ -101,8 +101,10 @@ export default function Footer() {
       {/* ================= MINIMALIST CENTERED DARK FOOTER ================= */}
       <div className="max-w-4xl mx-auto px-5 sm:px-10 pt-4 pb-12 sm:pb-14 text-center flex flex-col items-center">
         <img
-          src="/assets/zemzami_logo.png"
-          alt="Maison Zemzami — Depuis 1960"
+          src="/assets/zemzami_logo.webp"
+          alt="ZEMZAMI — Depuis 1960"
+          width={801}
+          height={530}
           className="h-12 sm:h-14 w-auto object-contain mb-5"
           draggable={false}
         />
@@ -154,7 +156,7 @@ export default function Footer() {
         </div>
 
         <div className="w-full pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-amber-100/45">
-          <p>&copy; 2026 Maison Zemzami. Tous droits réservés.</p>
+          <p>&copy; 2026 ZEMZAMI. Tous droits réservés.</p>
           <a
             href="#hero"
             aria-label="Retour en haut"

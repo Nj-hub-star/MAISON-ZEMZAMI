@@ -6,14 +6,18 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const PORT = 3456;
-const DIST_DIR = path.join(__dirname, 'dist');
+const PORT = Number(process.env.PORT) || 3456;
+const DIST_DIR = path.resolve(__dirname, 'dist');
+
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.webmanifest': 'application/manifest+json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -21,38 +25,104 @@ const MIME_TYPES = {
   '.ico': 'image/x-icon',
   '.webp': 'image/webp',
   '.woff2': 'font/woff2',
-  '.pdf': 'application/pdf',
-  '.mp3': 'audio/mpeg',
-  '.wav': 'audio/wav'
+  '.pdf': 'application/pdf'
 };
 
-const server = http.createServer((req, res) => {
-  const rawUrl = (req.url || '/').split('?')[0];
-  const safePath = path.normalize(rawUrl).replace(/^(\.\.[/\\])+/, '');
-  let filePath = path.join(DIST_DIR, safePath === path.sep || safePath === '/' ? 'index.html' : safePath);
+const SECURITY_HEADERS = {
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'SAMEORIGIN',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+  'Cross-Origin-Opener-Policy': 'same-origin'
+};
 
-  if (!fs.existsSync(filePath) || fs.statSync(filePath).isDirectory()) {
-    // Fallback to SPA root index.html for client navigation routes
-    filePath = path.join(DIST_DIR, 'index.html');
+export function resolveSafeDistFile(requestUrl, distDir = DIST_DIR) {
+  const root = path.resolve(distDir);
+  const rawPath = String(requestUrl || '/').split('?')[0];
+
+  let decoded;
+  try {
+    decoded = decodeURIComponent(rawPath);
+  } catch {
+    return null;
   }
 
-  const ext = path.extname(filePath).toLowerCase();
-  const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+  // Reject null bytes and explicit traversal attempts
+  if (decoded.includes('\0')) return null;
 
-  fs.readFile(filePath, (err, content) => {
-    if (err) {
-      res.writeHead(err.code === 'ENOENT' ? 404 : 500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end(err.code === 'ENOENT' ? 'Not Found' : 'Server Error');
+  const trimmed = decoded.replace(/^\/+/, '');
+  const candidate = path.resolve(root, trimmed || 'index.html');
+
+  // Strict containment inside DIST_DIR (prevents path traversal)
+  if (candidate !== root && !candidate.startsWith(root + path.sep)) {
+    return null;
+  }
+
+  if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+    return candidate;
+  }
+
+  // Support clean pre-rendered URLs like /produit/thym -> dist/produit/thym.html
+  const htmlCandidate = path.resolve(root, `${trimmed}.html`);
+  if (
+    trimmed &&
+    htmlCandidate.startsWith(root + path.sep) &&
+    fs.existsSync(htmlCandidate) &&
+    fs.statSync(htmlCandidate).isFile()
+  ) {
+    return htmlCandidate;
+  }
+
+  // Support directory index.html if present
+  if (fs.existsSync(candidate) && fs.statSync(candidate).isDirectory()) {
+    const dirIndex = path.join(candidate, 'index.html');
+    if (fs.existsSync(dirIndex) && fs.statSync(dirIndex).isFile()) {
+      return dirIndex;
+    }
+  }
+
+  return path.join(root, 'index.html');
+}
+
+export function createStaticServer(distDir = DIST_DIR) {
+  return http.createServer((req, res) => {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+      res.writeHead(405, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('Method Not Allowed');
       return;
     }
-    res.writeHead(200, {
-      'Content-Type': contentType,
-      'Access-Control-Allow-Origin': '*'
-    });
-    res.end(content);
-  });
-});
 
-server.listen(PORT, '127.0.0.1', () => {
-  console.log(`Maison ZEMZAMI website server running at http://127.0.0.1:${PORT}`);
-});
+    const filePath = resolveSafeDistFile(req.url, distDir);
+    if (!filePath) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8', ...SECURITY_HEADERS });
+      res.end('Bad Request');
+      return;
+    }
+
+    const ext = path.extname(filePath).toLowerCase();
+    const contentType = MIME_TYPES[ext] || 'application/octet-stream';
+
+    fs.readFile(filePath, (err, content) => {
+      if (err) {
+        res.writeHead(err.code === 'ENOENT' ? 404 : 500, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          ...SECURITY_HEADERS
+        });
+        res.end(err.code === 'ENOENT' ? 'Not Found' : 'Server Error');
+        return;
+      }
+      res.writeHead(200, {
+        'Content-Type': contentType,
+        ...SECURITY_HEADERS
+      });
+      res.end(req.method === 'HEAD' ? undefined : content);
+    });
+  });
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  const server = createStaticServer(DIST_DIR);
+  server.listen(PORT, '127.0.0.1', () => {
+    console.log(`ZEMZAMI website server running at http://127.0.0.1:${PORT}`);
+  });
+}

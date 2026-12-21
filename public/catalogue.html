@@ -6,17 +6,21 @@
   <title>Catalogue ZEMZAMI 2026 — Miels Naturels du Maroc &amp; Thé Vert 4011 · كتالوج الزمزامي</title>
   <meta
     name="description"
-    content="Consultez le catalogue officiel Maison ZEMZAMI 2026 : miels purs du Maroc (Fleur d'Oranger, Thym, Eucalyptus, Toutes Fleurs, Gingembre, Petit Abi, barquette 20 g) et Thé vert 4011."
+    content="Consultez le catalogue officiel ZEMZAMI 2026 : miels purs du Maroc (Fleur d'Oranger, Thym, Eucalyptus, Toutes Fleurs, Gingembre, Petit Abi, barquette 20 g) et Thé vert 4011."
   />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <link rel="canonical" href="https://maison-zemzami.netlify.app/catalogue.html" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any" />
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=3" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3" />
   <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZEMZAMI" />
   <meta property="og:url" content="https://maison-zemzami.netlify.app/catalogue.html" />
-  <meta property="og:title" content="Catalogue Maison ZEMZAMI 2026 — Miels Authentiques du Maroc" />
+  <meta property="og:title" content="Catalogue ZEMZAMI 2026 — Miels Authentiques du Maroc" />
   <meta
     property="og:description"
-    content="Découvrez tous les formats de miel pur Maison ZEMZAMI (125 g à 900 g, boîtes métal, flacon Petit Abi et portion 20 g) ainsi que le Thé vert 4011."
+    content="Découvrez tous les formats de miel pur ZEMZAMI (125 g à 900 g, boîtes métal, flacon Petit Abi et portion 20 g) ainsi que le Thé vert 4011."
   />
   <meta property="og:image" content="https://maison-zemzami.netlify.app/og-share.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -681,19 +685,6 @@
     </div>
   </footer>
 
-  <script>
-    const buttons = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.product-card');
-    buttons.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        buttons.forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        const filter = btn.dataset.filter;
-        cards.forEach((card) => {
-          card.style.display = filter === 'all' || card.dataset.group === filter ? 'grid' : 'none';
-        });
-      });
-    });
-  </script>
+  <script src="/catalogue-filter.js" defer></script>
 </body>
 </html>

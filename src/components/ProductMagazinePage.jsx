@@ -105,17 +105,19 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
             </button>
           </div>
 
-          {/* Center: Clean Maison ZEMZAMI emblem */}
+          {/* Center: Clean ZEMZAMI emblem */}
           <div className="flex items-center justify-center">
             <button
               type="button"
               onClick={() => onBack()}
-              aria-label="Maison ZEMZAMI"
+              aria-label="ZEMZAMI"
               className="cursor-pointer"
             >
               <img
-                src="/assets/zemzami_logo.png"
-                alt="Maison ZEMZAMI"
+                src="/assets/zemzami_logo.webp"
+                alt="ZEMZAMI"
+                width={801}
+                height={530}
                 className="h-7 sm:h-8 w-auto object-contain"
                 draggable={false}
               />
@@ -293,7 +295,7 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
                 <div className="flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em]">
                   <span style={{ color: eyebrowColor }}>{product.category}</span>
                   <span className="text-stone-400">&bull;</span>
-                  <span className="text-[#5e483c]">Maison ZEMZAMI · 1960</span>
+                  <span className="text-[#5e483c]">ZEMZAMI · 1960</span>
                 </div>
 
                 <h1
@@ -515,7 +517,7 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
             </div>
 
             <div className="pt-4 border-t border-amber-200/15 flex items-center justify-between text-xs text-amber-100/75">
-              <span>Maison ZEMZAMI · Depuis 1960</span>
+              <span>ZEMZAMI · Depuis 1960</span>
               <span dir="rtl" className="text-[#f2c258] font-bold text-sm">
                 الزمزامي
               </span>
@@ -675,12 +677,14 @@ export default function ProductMagazinePage({ product, onBack, onSelectProduct }
         <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-5 text-xs">
           <div className="flex items-center gap-3">
             <img
-              src="/assets/zemzami_logo.png"
-              alt="Maison ZEMZAMI"
+              src="/assets/zemzami_logo.webp"
+              alt="ZEMZAMI"
+              width={801}
+              height={530}
               className="h-9 w-auto object-contain"
               draggable={false}
             />
-            <span>Maison ZEMZAMI · Depuis 1960</span>
+            <span>ZEMZAMI · Depuis 1960</span>
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6">

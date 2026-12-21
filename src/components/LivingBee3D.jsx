@@ -57,6 +57,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
     const prefersReducedMotion =
       window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    let isDisposed = false;
     let disposables = [];
     const track = (res) => {
       if (res) disposables.push(res);
@@ -309,12 +310,14 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
     const img = new Image();
     img.crossOrigin = 'anonymous';
     img.onload = () => {
+      if (isDisposed) return;
       const w = img.width;
       const h = img.height;
       const c = document.createElement('canvas');
       c.width = w;
       c.height = h;
       const ctx = c.getContext('2d');
+      if (!ctx) return;
       ctx.drawImage(img, 0, 0);
 
       const imgData = ctx.getImageData(0, 0, w, h);
@@ -354,6 +357,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
       wc.width = w;
       wc.height = h;
       const wCtx = wc.getContext('2d');
+      if (!wCtx) return;
       wCtx.drawImage(c, 0, 0);
       wCtx.globalCompositeOperation = 'destination-in';
       wCtx.beginPath();
@@ -914,6 +918,7 @@ const LivingBee3D = forwardRef(function LivingBee3D({ onLoopBuzz }, ref) {
     rafId = requestAnimationFrame(animate);
 
     return () => {
+      isDisposed = true;
       cancelAnimationFrame(rafId);
       if (bodyResizeObserver) bodyResizeObserver.disconnect();
       window.removeEventListener('resize', onResize);

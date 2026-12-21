@@ -217,6 +217,7 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
 
+    let isDisposed = false;
     let disposables = [];
     const track = (res) => {
       if (res) disposables.push(res);
@@ -310,7 +311,11 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
       // Exact sub-pixel floor contact offset so every jar base sits flush at y = 0!
       const trimOffset = planeH * spec.bottomTrim;
 
-      const tex = track(loader.load(spec.url, () => requestRender()));
+      const tex = track(
+        loader.load(spec.url, () => {
+          if (!isDisposed) requestRender();
+        })
+      );
       tex.colorSpace = THREE.SRGBColorSpace;
       tex.anisotropy = maxAniso;
 
@@ -532,6 +537,7 @@ export default function ZemzamiLineup3D({ onSelectProduct }) {
     io.observe(canvas);
 
     return () => {
+      isDisposed = true;
       if (rafId) cancelAnimationFrame(rafId);
       io.disconnect();
       ro.disconnect();

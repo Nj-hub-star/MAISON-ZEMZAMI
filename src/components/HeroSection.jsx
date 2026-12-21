@@ -22,8 +22,10 @@ export default function HeroSection() {
         <div className="lg:col-span-6 z-20 lg:pb-6">
           <div className="mb-3.5">
             <img
-              src="/assets/zemzami_logo.png"
-              alt="Zemzami — Depuis 1960"
+              src="/assets/zemzami_logo.webp"
+              alt="ZEMZAMI — Depuis 1960"
+              width={801}
+              height={530}
               className="w-[155px] sm:w-[190px] lg:w-[210px] h-auto object-contain drop-shadow-[0_8px_16px_rgba(74,20,20,0.18)]"
               draggable={false}
             />

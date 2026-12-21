@@ -58,8 +58,10 @@ export default function Navbar() {
           className="flex items-center gap-2.5 shrink-0 group"
         >
           <img
-            src="/assets/zemzami_logo.png"
-            alt="Zemzami Depuis 1960"
+            src="/assets/zemzami_logo.webp"
+            alt="ZEMZAMI — Depuis 1960"
+            width={801}
+            height={530}
             className={`w-auto object-contain transition-all duration-300 group-hover:scale-[1.04] ${
               scrolled ? 'h-8 sm:h-9' : 'h-9 sm:h-11'
             }`}
@@ -110,6 +112,8 @@ export default function Navbar() {
             type="button"
             onClick={() => setMobileOpen((o) => !o)}
             aria-label={mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-nav-drawer"
             className="md:hidden w-10 h-10 rounded-full bg-white/90 backdrop-blur-md border border-amber-200/70 text-[#3f1112] flex items-center justify-center shadow-xs active:scale-95 transition-all cursor-pointer"
           >
             {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
@@ -121,11 +125,13 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileOpen && (
           <motion.nav
+            id="mobile-nav-drawer"
+            aria-label="Navigation mobile"
             initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -10 }}
             transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-            className="md:hidden mx-4 mt-3 rounded-3xl bg-[#fffdf7]/96 backdrop-blur-2xl border border-amber-200/65 shadow-[0_22px_50px_rgba(74,20,20,0.16)] p-4 flex flex-col gap-1"
+            className="md:hidden mx-4 mt-3 rounded-3xl bg-[#fcf9f2]/96 backdrop-blur-2xl border border-amber-200/65 shadow-[0_22px_50px_rgba(74,20,20,0.16)] p-4 flex flex-col gap-1"
           >
             {NAV_LINKS.map((link, idx) => {
               const isActive = activeId === link.id;
