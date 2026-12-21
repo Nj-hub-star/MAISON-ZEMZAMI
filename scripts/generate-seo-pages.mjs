@@ -211,7 +211,7 @@ function generateProductPages() {
     );
     html = html.replace(
       /<meta\s+property="og:title"[\s\S]*?\/>/i,
-      `<meta property="og:title" content="${escapeHtml(seo.title)}" />`
+      `<meta property="og:title" content="${escapeHtml(seo.socialTitle)}" />`
     );
     html = html.replace(
       /<meta\s+property="og:description"[\s\S]*?\/>/i,
@@ -243,7 +243,7 @@ function generateProductPages() {
     );
     html = html.replace(
       /<meta\s+name="twitter:title"[\s\S]*?\/>/i,
-      `<meta name="twitter:title" content="${escapeHtml(seo.title)}" />`
+      `<meta name="twitter:title" content="${escapeHtml(seo.socialTitle)}" />`
     );
     html = html.replace(
       /<meta\s+name="twitter:description"[\s\S]*?\/>/i,

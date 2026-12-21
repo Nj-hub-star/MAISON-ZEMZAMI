@@ -5,8 +5,9 @@ export const BRAND_NAME = 'ZEMZAMI';
 export const BRAND_ARABIC = 'الزمزامي';
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-share.jpg`;
 
-export const DEFAULT_TITLE =
-  'ZEMZAMI — Miel Pur & Naturel du Maroc depuis 1960 | عسل الزمزامي';
+export const DEFAULT_TITLE = 'ZEMZAMI';
+export const DEFAULT_SOCIAL_TITLE =
+  'ZEMZAMI — Le vrai goût du miel marocain depuis 1960 | عسل الزمزامي';
 
 export const DEFAULT_DESCRIPTION =
   "ZEMZAMI (الزمزامي), la marque marocaine de miel 100 % pur et naturel depuis 1960 : miel de fleur d'oranger, thym, eucalyptus, toutes fleurs, gingembre, Petit Abi, portion 20 g et thé vert 4011. Disponible chez Marjane, Carrefour, Aswak Assalam, Kazyon, BIM, Supeco et Atacadão.";
@@ -50,6 +51,7 @@ export function getProductSeo(product) {
   if (!product) {
     return {
       title: DEFAULT_TITLE,
+      socialTitle: DEFAULT_SOCIAL_TITLE,
       description: DEFAULT_DESCRIPTION,
       canonical: `${SITE_URL}/`,
       ogImage: DEFAULT_OG_IMAGE,
@@ -59,7 +61,7 @@ export function getProductSeo(product) {
 
   const formatList = product.formats.map((f) => f.weight.replace(' · PET', ' PET')).join(', ');
   const isTea = product.id === 'the-4011';
-  const title = isTea
+  const socialTitle = isTea
     ? `${product.name} (${product.arabic}) — ZEMZAMI | Thé Vert Marocain`
     : `${product.name} (${product.arabic}) — ZEMZAMI | Miel Pur du Maroc`;
 
@@ -68,7 +70,8 @@ export function getProductSeo(product) {
     : `${product.name} ZEMZAMI (${product.arabic}) : ${product.description} Formats : ${formatList}. Miel 100 % pur du Maroc depuis 1960, disponible chez Marjane, Carrefour, Aswak Assalam, Kazyon et BIM.`;
 
   return {
-    title,
+    title: DEFAULT_TITLE,
+    socialTitle,
     description,
     canonical: getProductCanonicalUrl(product.id),
     ogImage: getProductSocialImage(product),
@@ -105,12 +108,12 @@ export function syncDocumentSeo(product) {
   setCanonicalLink(seo.canonical);
   setMetaTag('meta[name="description"]', 'name', 'description', seo.description);
   setMetaTag('meta[property="og:type"]', 'property', 'og:type', seo.ogType);
-  setMetaTag('meta[property="og:title"]', 'property', 'og:title', seo.title);
+  setMetaTag('meta[property="og:title"]', 'property', 'og:title', seo.socialTitle);
   setMetaTag('meta[property="og:description"]', 'property', 'og:description', seo.description);
   setMetaTag('meta[property="og:url"]', 'property', 'og:url', seo.canonical);
   setMetaTag('meta[property="og:image"]', 'property', 'og:image', seo.ogImage);
   setMetaTag('meta[property="og:image:secure_url"]', 'property', 'og:image:secure_url', seo.ogImage);
-  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seo.title);
+  setMetaTag('meta[name="twitter:title"]', 'name', 'twitter:title', seo.socialTitle);
   setMetaTag('meta[name="twitter:description"]', 'name', 'twitter:description', seo.description);
   setMetaTag('meta[name="twitter:image"]', 'name', 'twitter:image', seo.ogImage);
 }

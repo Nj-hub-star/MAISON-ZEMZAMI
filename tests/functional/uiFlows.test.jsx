@@ -111,14 +111,14 @@ describe('Functional Tests — Navigation, Supermarkets, Magazine Page & SPA Rou
     const user = userEvent.setup();
     render(<App />);
 
-    expect(document.title).toContain('ZEMZAMI');
-    expect(document.title).not.toMatch(/maison\s+zemzami/i);
+    expect(document.title).toBe('ZEMZAMI');
 
     await user.click(screen.getByRole('button', { name: 'Open Thym 3D' }));
     expect(window.location.pathname).toBe('/produit/thym');
-    expect(document.title).toContain('Miel de Thym');
-    expect(document.title).toContain('ZEMZAMI');
-    expect(document.title).not.toMatch(/maison\s+zemzami/i);
+    expect(document.title).toBe('ZEMZAMI');
+    expect(document.head.querySelector('meta[property="og:title"]')?.getAttribute('content')).toContain(
+      'Miel de Thym'
+    );
 
     const canonical = document.head.querySelector('link[rel="canonical"]');
     expect(canonical?.getAttribute('href')).toBe('https://maison-zemzami.netlify.app/produit/thym');

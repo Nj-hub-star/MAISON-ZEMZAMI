@@ -71,10 +71,9 @@ describe('Unit Tests — ZEMZAMI Catalog Data & SEO Helpers', () => {
     }
   });
 
-  it('uses ZEMZAMI brand name without "Maison ZEMZAMI" in default SEO', () => {
+  it('uses clean ZEMZAMI tab title and rich social/SEO metadata without "Maison ZEMZAMI"', () => {
     expect(BRAND_NAME).toBe('ZEMZAMI');
-    expect(DEFAULT_TITLE).toContain('ZEMZAMI');
-    expect(DEFAULT_TITLE).not.toMatch(/maison\s+zemzami/i);
+    expect(DEFAULT_TITLE).toBe('ZEMZAMI');
     expect(DEFAULT_DESCRIPTION).toContain('ZEMZAMI');
     expect(DEFAULT_DESCRIPTION).not.toMatch(/maison\s+zemzami/i);
   });
@@ -98,10 +97,11 @@ describe('Unit Tests — ZEMZAMI Catalog Data & SEO Helpers', () => {
   it('generates valid per-product SEO metadata with PNG social preview image', () => {
     for (const product of ZEMZAMI_CATALOG_PRODUCTS) {
       const seo = getProductSeo(product);
-      expect(seo.title).toContain(product.name);
-      expect(seo.title).toContain(product.arabic);
-      expect(seo.title).toContain('ZEMZAMI');
-      expect(seo.title).not.toMatch(/maison\s+zemzami/i);
+      expect(seo.title).toBe('ZEMZAMI');
+      expect(seo.socialTitle).toContain(product.name);
+      expect(seo.socialTitle).toContain(product.arabic);
+      expect(seo.socialTitle).toContain('ZEMZAMI');
+      expect(seo.socialTitle).not.toMatch(/maison\s+zemzami/i);
       expect(seo.canonical).toBe(getProductCanonicalUrl(product.id));
       expect(seo.canonical.startsWith(`${SITE_URL}/produit/`)).toBe(true);
       expect(seo.ogType).toBe('product');

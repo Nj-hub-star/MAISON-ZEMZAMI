@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="ZEMZAMI">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c1922"/>
+      <stop offset="50%" stop-color="#530d14"/>
+      <stop offset="100%" stop-color="#2c0509"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff2a6"/>
+      <stop offset="48%" stop-color="#f7b924"/>
+      <stop offset="100%" stop-color="#c97306"/>
+    </linearGradient>
+    <linearGradient id="zGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#fff7dc"/>
+      <stop offset="100%" stop-color="#ffda6b"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Full-bleed luxury royal burgundy emblem with gleaming liquid-gold border -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="15" fill="url(#bgGrad)" stroke="url(#goldRim)" stroke-width="3.2"/>
+
+  <!-- Bold full-height editorial serif Z monogram -->
+  <text
+    x="32"
+    y="49"
+    text-anchor="middle"
+    font-family="Georgia, 'Playfair Display', 'Times New Roman', serif"
+    font-weight="700"
+    font-size="48"
+    fill="url(#zGold)"
+  >Z</text>
+</svg>

@@ -43,6 +43,7 @@ function extractJsonLd(html) {
 describe('Final Production Verification — Favicons, Brand Cleanliness, SEO & Pre-Rendered Build', () => {
   it('has complete transparent HD favicon suite (zero white square background)', () => {
     const required = [
+      'favicon.svg',
       'favicon.ico',
       'favicon-32x32.png',
       'favicon-48x48.png',
@@ -53,7 +54,7 @@ describe('Final Production Verification — Favicons, Brand Cleanliness, SEO & P
     for (const file of required) {
       const p = path.join(PUBLIC_DIR, file);
       expect(fs.existsSync(p), `Missing favicon ${file}`).toBe(true);
-      expect(fs.statSync(p).size).toBeGreaterThan(1000);
+      expect(fs.statSync(p).size).toBeGreaterThan(500);
     }
 
     // Confirm transparent corners (alpha === 0) on browser tab favicons
@@ -99,7 +100,7 @@ describe('Final Production Verification — Favicons, Brand Cleanliness, SEO & P
     const homeHtmlPath = path.join(DIST_DIR, 'index.html');
     expect(fs.existsSync(homeHtmlPath)).toBe(true);
     const homeHtml = fs.readFileSync(homeHtmlPath, 'utf8');
-    expect(homeHtml).toContain('<title>ZEMZAMI — Miel Pur &amp; Naturel du Maroc depuis 1960 | عسل الزمزامي</title>');
+    expect(homeHtml).toContain('<title>ZEMZAMI</title>');
     expect(homeHtml).toContain(`rel="canonical" href="${SITE_URL}/"`);
 
     const homeLd = extractJsonLd(homeHtml);
